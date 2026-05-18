@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ダッシュボード — ELITE TUTOR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">ELITE<span>TUTOR</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="sidebar-icon">🏠</span> ダッシュボード
+      </a>
+      <a href="search.html" class="sidebar-link">
+        <span class="sidebar-icon">🔍</span> チューターを探す
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📅</span> 予定
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📝</span> エッセイ管理
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">💬</span> メッセージ
+        <span class="sidebar-badge">3</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span> 進捗レポート
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">🌐</span> コミュニティ
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">⚙️</span> 設定
+      </a>
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/36?img=44" alt="user" class="sidebar-avatar" />
+        <div>
+          <p class="sidebar-user-name">鈴木 ゆき</p>
+          <p class="sidebar-user-plan">月額プラン</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">おかえりなさい、ゆきさん 👋</h1>
+        <p class="app-subtitle">Oxford出願まであと <strong>87日</strong> です</p>
+      </div>
+      <div class="app-header-actions">
+        <a href="search.html" class="btn-primary">+ セッションを予約</a>
+        <div class="notif-btn">🔔<span class="notif-dot"></span></div>
+        <img src="https://i.pravatar.cc/36?img=44" alt="user" class="header-avatar" />
+      </div>
+    </header>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(124,106,247,0.15);color:#9d8ff8">📚</div>
+        <div>
+          <p class="stat-card-val">24</p>
+          <p class="stat-card-label">受講セッション数</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(240,180,41,0.15);color:#f0b429">⏱</div>
+        <div>
+          <p class="stat-card-val">36h</p>
+          <p class="stat-card-label">合計学習時間</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(0,200,150,0.15);color:#00c896">✅</div>
+        <div>
+          <p class="stat-card-val">8/12</p>
+          <p class="stat-card-label">今月のセッション</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon" style="background:rgba(255,107,107,0.15);color:#ff6b6b">🎯</div>
+        <div>
+          <p class="stat-card-val">87日</p>
+          <p class="stat-card-label">出願締切まで</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+      <!-- LEFT COL -->
+      <div class="dashboard-col-main">
+
+        <!-- 次回セッション -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">次回のセッション</h2>
+            <a href="#" class="card-link">すべて見る</a>
+          </div>
+          <div class="next-session">
+            <div class="session-time-block">
+              <p class="session-date">明日</p>
+              <p class="session-clock">14:00 – 15:00</p>
+              <span class="session-badge">確定済み</span>
+            </div>
+            <div class="session-info">
+              <div class="session-tutor">
+                <img src="https://i.pravatar.cc/48?img=11" alt="" class="session-avatar" />
+                <div>
+                  <p class="session-tutor-name">James Wilson</p>
+                  <p class="session-tutor-uni">Harvard University '26</p>
+                </div>
+              </div>
+              <div class="session-topic">
+                <span class="topic-tag">📝 Common Appエッセイ レビュー</span>
+              </div>
+              <div class="session-actions">
+                <a href="lesson.html" class="btn-primary" style="font-size:13px;padding:9px 18px;">レッスンに参加</a>
+                <button class="btn-sm-ghost">資料を見る</button>
+                <button class="btn-sm-ghost">日程変更</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 進捗 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">出願進捗</h2>
+            <a href="#" class="card-link">詳細を見る</a>
+          </div>
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-item-header">
+                <div class="progress-item-info">
+                  <span class="progress-item-icon">📄</span>
+                  <div>
+                    <p class="progress-item-name">Common Appエッセイ</p>
+                    <p class="progress-item-sub">Jamesと3回レビュー済み</p>
+                  </div>
+                </div>
+                <span class="progress-pct pct--high">92%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:92%;background:linear-gradient(90deg,#7c6af7,#9d8ff8)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item-header">
+                <div class="progress-item-info">
+                  <span class="progress-item-icon">🧮</span>
+                  <div>
+                    <p class="progress-item-name">SAT数学</p>
+                    <p class="progress-item-sub">目標スコア: 800</p>
+                  </div>
+                </div>
+                <span class="progress-pct pct--mid">78%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:78%;background:linear-gradient(90deg,#f0b429,#ffd166)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item-header">
+                <div class="progress-item-info">
+                  <span class="progress-item-icon">🎤</span>
+                  <div>
+                    <p class="progress-item-name">面接対策</p>
+                    <p class="progress-item-sub">模擬面接 2/5回完了</p>
+                  </div>
+                </div>
+                <span class="progress-pct pct--low">55%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:55%;background:linear-gradient(90deg,#00c896,#00e5b0)"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-item-header">
+                <div class="progress-item-info">
+                  <span class="progress-item-icon">🏆</span>
+                  <div>
+                    <p class="progress-item-name">課外活動整理</p>
+                    <p class="progress-item-sub">活動リスト作成中</p>
+                  </div>
+                </div>
+                <span class="progress-pct pct--low">40%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:40%;background:linear-gradient(90deg,#ff6b6b,#ff9f9f)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 最近のセッション履歴 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">最近のセッション</h2>
+            <a href="#" class="card-link">すべて見る</a>
+          </div>
+          <div class="session-history">
+            <div class="history-item">
+              <img src="https://i.pravatar.cc/40?img=11" alt="" class="history-avatar" />
+              <div class="history-info">
+                <p class="history-name">James Wilson <span class="history-tag">エッセイ</span></p>
+                <p class="history-date">2025年5月15日 · 60分</p>
+              </div>
+              <div class="history-rating">★★★★★</div>
+              <a href="lesson.html" class="btn-sm-ghost">録画を見る</a>
+            </div>
+            <div class="history-item">
+              <img src="https://i.pravatar.cc/40?img=32" alt="" class="history-avatar" />
+              <div class="history-info">
+                <p class="history-name">Aisha Mohammed <span class="history-tag">面接</span></p>
+                <p class="history-date">2025年5月12日 · 60分</p>
+              </div>
+              <div class="history-rating">★★★★★</div>
+              <a href="lesson.html" class="btn-sm-ghost">録画を見る</a>
+            </div>
+            <div class="history-item">
+              <img src="https://i.pravatar.cc/40?img=5" alt="" class="history-avatar" />
+              <div class="history-info">
+                <p class="history-name">中村 賢二 <span class="history-tag">SAT数学</span></p>
+                <p class="history-date">2025年5月9日 · 60分</p>
+              </div>
+              <div class="history-rating">★★★★☆</div>
+              <a href="lesson.html" class="btn-sm-ghost">録画を見る</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COL -->
+      <div class="dashboard-col-side">
+
+        <!-- マイチューター -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">マイチューター</h2>
+            <a href="search.html" class="card-link">追加</a>
+          </div>
+          <div class="my-tutors">
+            <div class="my-tutor-item">
+              <img src="https://i.pravatar.cc/44?img=11" alt="" class="my-tutor-avatar" />
+              <div class="my-tutor-info">
+                <p class="my-tutor-name">James Wilson</p>
+                <p class="my-tutor-uni">Harvard · CS</p>
+              </div>
+              <div class="my-tutor-status online">オンライン</div>
+            </div>
+            <div class="my-tutor-item">
+              <img src="https://i.pravatar.cc/44?img=32" alt="" class="my-tutor-avatar" />
+              <div class="my-tutor-info">
+                <p class="my-tutor-name">Aisha Mohammed</p>
+                <p class="my-tutor-uni">Oxford · PPE</p>
+              </div>
+              <div class="my-tutor-status">今日 18:00〜</div>
+            </div>
+            <div class="my-tutor-item">
+              <img src="https://i.pravatar.cc/44?img=5" alt="" class="my-tutor-avatar" />
+              <div class="my-tutor-info">
+                <p class="my-tutor-name">中村 賢二</p>
+                <p class="my-tutor-uni">MIT · EE</p>
+              </div>
+              <div class="my-tutor-status">明後日 10:00〜</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 締切カレンダー -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">出願締切</h2>
+            <a href="#" class="card-link">追加</a>
+          </div>
+          <div class="deadlines">
+            <div class="deadline-item deadline--urgent">
+              <div class="deadline-dot" style="background:#ff6b6b"></div>
+              <div>
+                <p class="deadline-name">Oxford UCAS締切</p>
+                <p class="deadline-date">2025年10月15日 <span class="deadline-left urgent">あと87日</span></p>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-dot" style="background:#f0b429"></div>
+              <div>
+                <p class="deadline-name">Common App ED</p>
+                <p class="deadline-date">2025年11月1日 <span class="deadline-left">あと104日</span></p>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-dot" style="background:#7c6af7"></div>
+              <div>
+                <p class="deadline-name">SAT受験日</p>
+                <p class="deadline-date">2025年8月23日 <span class="deadline-left">あと35日</span></p>
+              </div>
+            </div>
+            <div class="deadline-item">
+              <div class="deadline-dot" style="background:#00c896"></div>
+              <div>
+                <p class="deadline-name">推薦状依頼締切</p>
+                <p class="deadline-date">2025年9月1日 <span class="deadline-left">あと44日</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- おすすめチューター -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">あなたへのおすすめ</h2>
+          </div>
+          <div class="rec-tutors">
+            <div class="rec-tutor">
+              <img src="https://i.pravatar.cc/44?img=47" alt="" class="rec-avatar" />
+              <div class="rec-info">
+                <p class="rec-name">Sofia Chen</p>
+                <p class="rec-uni">Stanford · Economics</p>
+                <div class="rec-tags"><span class="tag" style="font-size:10px">課外活動</span></div>
+              </div>
+              <a href="booking.html" class="btn-sm-primary">予約</a>
+            </div>
+            <div class="rec-tutor">
+              <img src="https://i.pravatar.cc/44?img=20" alt="" class="rec-avatar" />
+              <div class="rec-info">
+                <p class="rec-name">Ravi Kumar</p>
+                <p class="rec-uni">NUS · Medicine</p>
+                <div class="rec-tags"><span class="tag" style="font-size:10px">IELTS</span></div>
+              </div>
+              <a href="booking.html" class="btn-sm-primary">予約</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

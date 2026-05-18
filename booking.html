@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>予約する — ELITE TUTOR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-body">
+
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">ELITE<span>TUTOR</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">🏠</span> ダッシュボード</a>
+      <a href="search.html" class="sidebar-link active"><span class="sidebar-icon">🔍</span> チューターを探す</a>
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">📅</span> 予定</a>
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">📝</span> エッセイ管理</a>
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">💬</span> メッセージ<span class="sidebar-badge">3</span></a>
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">📊</span> 進捗レポート</a>
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">🌐</span> コミュニティ</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#" class="sidebar-link"><span class="sidebar-icon">⚙️</span> 設定</a>
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/36?img=44" alt="user" class="sidebar-avatar" />
+        <div>
+          <p class="sidebar-user-name">鈴木 ゆき</p>
+          <p class="sidebar-user-plan">月額プラン</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <a href="search.html" class="back-link">← 検索結果に戻る</a>
+        <h1 class="app-title">セッションを予約</h1>
+      </div>
+    </header>
+
+    <div class="booking-layout">
+
+      <!-- LEFT: Tutor Profile + Calendar -->
+      <div class="booking-left">
+
+        <!-- チュータープロフィール -->
+        <div class="card">
+          <div class="tutor-profile-header">
+            <img src="https://i.pravatar.cc/80?img=11" alt="" class="profile-avatar" />
+            <div>
+              <h2 class="profile-name">James Wilson</h2>
+              <p class="profile-uni">🎓 Harvard University · コンピュータサイエンス '26</p>
+              <div class="profile-rating">★★★★★ <span>5.0 (124件のレビュー)</span></div>
+            </div>
+          </div>
+          <div class="profile-tags">
+            <span class="tag">エッセイ</span>
+            <span class="tag">SAT数学</span>
+            <span class="tag">面接対策</span>
+            <span class="tag">Common App</span>
+            <span class="tag">出願戦略</span>
+          </div>
+          <p class="profile-bio">
+            Harvard大学でコンピュータサイエンスを専攻。日本の高校から渡米し、SAT 1580・Common Appエッセイ・面接の3つで高評価を得て合格。これまで15人以上の生徒をアイビーリーグ・MITへ送り出した実績あり。エッセイの構成から面接でのストーリーテリングまで、合格に直結するポイントを丁寧に指導します。
+          </p>
+          <div class="profile-stats-row">
+            <div class="profile-stat"><strong>124</strong><span>レビュー数</span></div>
+            <div class="profile-stat"><strong>89</strong><span>指導生徒数</span></div>
+            <div class="profile-stat"><strong>15</strong><span>アイビー合格実績</span></div>
+            <div class="profile-stat"><strong>98%</strong><span>リピート率</span></div>
+          </div>
+        </div>
+
+        <!-- カレンダー -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:20px;">日時を選ぶ</h2>
+          <div class="calendar">
+            <div class="cal-header">
+              <button class="cal-nav">‹</button>
+              <span class="cal-month">2025年7月</span>
+              <button class="cal-nav">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span>
+            </div>
+            <div class="cal-grid">
+              <span class="cal-day empty"></span>
+              <span class="cal-day empty"></span>
+              <span class="cal-day available">1</span>
+              <span class="cal-day available">2</span>
+              <span class="cal-day available">3</span>
+              <span class="cal-day">4</span>
+              <span class="cal-day">5</span>
+              <span class="cal-day available">6</span>
+              <span class="cal-day available">7</span>
+              <span class="cal-day available">8</span>
+              <span class="cal-day available">9</span>
+              <span class="cal-day available">10</span>
+              <span class="cal-day">11</span>
+              <span class="cal-day">12</span>
+              <span class="cal-day available">13</span>
+              <span class="cal-day available">14</span>
+              <span class="cal-day selected">15</span>
+              <span class="cal-day available">16</span>
+              <span class="cal-day available">17</span>
+              <span class="cal-day">18</span>
+              <span class="cal-day">19</span>
+              <span class="cal-day available">20</span>
+              <span class="cal-day available">21</span>
+              <span class="cal-day available">22</span>
+              <span class="cal-day available">23</span>
+              <span class="cal-day available">24</span>
+              <span class="cal-day">25</span>
+              <span class="cal-day">26</span>
+              <span class="cal-day available">27</span>
+              <span class="cal-day available">28</span>
+              <span class="cal-day available">29</span>
+              <span class="cal-day available">30</span>
+              <span class="cal-day available">31</span>
+            </div>
+          </div>
+
+          <div class="time-slots">
+            <p class="time-slots-label">7月15日（火）の空き時間</p>
+            <div class="time-grid">
+              <button class="time-slot">10:00</button>
+              <button class="time-slot">11:00</button>
+              <button class="time-slot selected-slot">14:00</button>
+              <button class="time-slot">15:00</button>
+              <button class="time-slot">16:00</button>
+              <button class="time-slot">19:00</button>
+              <button class="time-slot">20:00</button>
+              <button class="time-slot">21:00</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Booking Form -->
+      <div class="booking-right">
+        <div class="card booking-summary">
+          <h2 class="card-title">予約内容の確認</h2>
+
+          <div class="summary-row">
+            <span class="summary-label">チューター</span>
+            <span class="summary-val">James Wilson</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">日時</span>
+            <span class="summary-val">7月15日（火）14:00〜15:00</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">形式</span>
+            <span class="summary-val">ビデオ通話（60分）</span>
+          </div>
+          <div class="summary-divider"></div>
+
+          <div class="form-group">
+            <label class="form-label">セッションの種類</label>
+            <div class="session-type-grid">
+              <label class="session-type selected-type">
+                <input type="radio" name="type" checked />
+                <span class="st-icon">📝</span>
+                <span>エッセイレビュー</span>
+              </label>
+              <label class="session-type">
+                <input type="radio" name="type" />
+                <span class="st-icon">🎤</span>
+                <span>面接対策</span>
+              </label>
+              <label class="session-type">
+                <input type="radio" name="type" />
+                <span class="st-icon">📋</span>
+                <span>出願相談</span>
+              </label>
+              <label class="session-type">
+                <input type="radio" name="type" />
+                <span class="st-icon">🧮</span>
+                <span>学習サポート</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">チューターへのメッセージ（任意）</label>
+            <textarea class="form-textarea" placeholder="今回のセッションで特に取り組みたいことや、現在の状況を教えてください…"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">資料をアップロード（任意）</label>
+            <div class="upload-area">
+              <span>📎</span>
+              <p>エッセイや資料をドラッグ＆ドロップ</p>
+              <span class="upload-sub">PDF, Word, 最大10MB</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>セッション料金（60分）</span>
+              <span>¥8,000</span>
+            </div>
+            <div class="price-row">
+              <span>プラットフォーム手数料</span>
+              <span>¥0 <small>（月額プラン特典）</small></span>
+            </div>
+            <div class="price-row price-total">
+              <span>合計</span>
+              <span>¥8,000</span>
+            </div>
+          </div>
+
+          <a href="lesson.html" class="btn-primary" style="display:block;text-align:center;padding:16px;font-size:16px;margin-top:8px;">予約を確定する</a>
+          <p class="booking-note">※ 24時間前までキャンセル無料</p>
+        </div>
+
+        <!-- Recent Reviews -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:16px;">最近のレビュー</h2>
+          <div class="review-list">
+            <div class="review-item">
+              <div class="review-header">
+                <img src="https://i.pravatar.cc/32?img=60" alt="" class="review-avatar" />
+                <div>
+                  <p class="review-name">朴 ハナ → Harvard合格</p>
+                  <div style="color:#f0b429;font-size:12px;">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">「Jamesのエッセイフィードバックは的確で、3回のセッションで完全に生まれ変わりました。」</p>
+            </div>
+            <div class="review-item">
+              <div class="review-header">
+                <img src="https://i.pravatar.cc/32?img=25" alt="" class="review-avatar" />
+                <div>
+                  <p class="review-name">田中 蓮 → MIT合格</p>
+                  <div style="color:#f0b429;font-size:12px;">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text">「合格者だから分かる視点が全然違う。エージェントとは比べ物にならないクオリティ。」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

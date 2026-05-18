@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>チューターを探す — ELITE TUTOR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">ELITE<span>TUTOR</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <span class="sidebar-icon">🏠</span> ダッシュボード
+      </a>
+      <a href="search.html" class="sidebar-link active">
+        <span class="sidebar-icon">🔍</span> チューターを探す
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📅</span> 予定
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📝</span> エッセイ管理
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">💬</span> メッセージ
+        <span class="sidebar-badge">3</span>
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">📊</span> 進捗レポート
+      </a>
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">🌐</span> コミュニティ
+      </a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#" class="sidebar-link">
+        <span class="sidebar-icon">⚙️</span> 設定
+      </a>
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/36?img=44" alt="user" class="sidebar-avatar" />
+        <div>
+          <p class="sidebar-user-name">鈴木 ゆき</p>
+          <p class="sidebar-user-plan">月額プラン</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="app-main">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">チューターを探す</h1>
+        <p class="app-subtitle">1,200人以上のトップ大学生チューターから最適な一人を</p>
+      </div>
+    </header>
+
+    <!-- SEARCH BAR -->
+    <div class="search-hero">
+      <div class="search-bar-app">
+        <span>🔍</span>
+        <input type="text" placeholder="科目、大学名、チューター名で検索..." class="search-input-app" />
+      </div>
+    </div>
+
+    <!-- FILTER + RESULTS -->
+    <div class="search-layout">
+
+      <!-- FILTER PANEL -->
+      <aside class="filter-panel">
+        <div class="filter-section">
+          <p class="filter-title">科目</p>
+          <label class="filter-check"><input type="checkbox" checked /> 英語・スピーキング</label>
+          <label class="filter-check"><input type="checkbox" checked /> エッセイ・ライティング</label>
+          <label class="filter-check"><input type="checkbox" /> SAT / ACT</label>
+          <label class="filter-check"><input type="checkbox" /> 数学・理系</label>
+          <label class="filter-check"><input type="checkbox" /> 面接対策</label>
+          <label class="filter-check"><input type="checkbox" /> IELTS / TOEFL</label>
+          <label class="filter-check"><input type="checkbox" /> 出願戦略全般</label>
+        </div>
+        <div class="filter-section">
+          <p class="filter-title">チューターの出身大学</p>
+          <label class="filter-check"><input type="checkbox" checked /> Harvard</label>
+          <label class="filter-check"><input type="checkbox" checked /> Oxford</label>
+          <label class="filter-check"><input type="checkbox" /> Cambridge</label>
+          <label class="filter-check"><input type="checkbox" /> MIT</label>
+          <label class="filter-check"><input type="checkbox" /> Stanford</label>
+          <label class="filter-check"><input type="checkbox" /> NUS</label>
+          <label class="filter-check"><input type="checkbox" /> Yale / Princeton</label>
+        </div>
+        <div class="filter-section">
+          <p class="filter-title">料金（1回あたり）</p>
+          <div class="price-range">
+            <span>¥3,000</span>
+            <input type="range" min="3000" max="15000" value="12000" class="range-slider" />
+            <span>¥15,000</span>
+          </div>
+          <p class="price-val">〜 ¥12,000</p>
+        </div>
+        <div class="filter-section">
+          <p class="filter-title">評価</p>
+          <label class="filter-check"><input type="checkbox" checked /> ★4.8以上</label>
+          <label class="filter-check"><input type="checkbox" /> ★4.5以上</label>
+          <label class="filter-check"><input type="checkbox" /> すべて</label>
+        </div>
+        <div class="filter-section">
+          <p class="filter-title">空き状況</p>
+          <label class="filter-check"><input type="checkbox" /> 今週空きあり</label>
+          <label class="filter-check"><input type="checkbox" checked /> 今月空きあり</label>
+        </div>
+        <button class="filter-reset">フィルターをリセット</button>
+      </aside>
+
+      <!-- RESULTS -->
+      <div class="search-results">
+        <div class="results-header">
+          <p class="results-count"><strong>284件</strong> のチューターが見つかりました</p>
+          <select class="sort-select">
+            <option>おすすめ順</option>
+            <option>評価が高い順</option>
+            <option>料金が安い順</option>
+            <option>レビュー数が多い順</option>
+          </select>
+        </div>
+
+        <!-- TUTOR CARD LIST -->
+        <div class="search-card-list">
+
+          <div class="search-card">
+            <img src="https://i.pravatar.cc/88?img=11" alt="" class="sc-avatar" />
+            <div class="sc-body">
+              <div class="sc-header">
+                <div>
+                  <h3 class="sc-name">James Wilson</h3>
+                  <p class="sc-uni">🎓 Harvard University · コンピュータサイエンス '26</p>
+                </div>
+                <div class="sc-rating">★ 5.0 <span>(124件)</span></div>
+              </div>
+              <div class="sc-tags">
+                <span class="tag">エッセイ</span>
+                <span class="tag">SAT数学</span>
+                <span class="tag">面接対策</span>
+                <span class="tag">Common App</span>
+              </div>
+              <p class="sc-bio">「15人の生徒をアイビーリーグに送り込んできました。合格に必要な全てを一緒に作り上げます。」</p>
+              <div class="sc-footer">
+                <div class="sc-meta">
+                  <span>🟢 オンライン中</span>
+                  <span>今週空きあり</span>
+                  <span>日本語対応</span>
+                </div>
+                <div class="sc-actions">
+                  <span class="sc-price">¥8,000<small>/回</small></span>
+                  <a href="booking.html" class="btn-primary" style="font-size:13px;padding:9px 20px;">予約する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-card">
+            <img src="https://i.pravatar.cc/88?img=32" alt="" class="sc-avatar" />
+            <div class="sc-body">
+              <div class="sc-header">
+                <div>
+                  <h3 class="sc-name">Aisha Mohammed</h3>
+                  <p class="sc-uni">🎓 University of Oxford · PPE '25</p>
+                </div>
+                <div class="sc-rating">★ 4.9 <span>(98件)</span></div>
+              </div>
+              <div class="sc-tags">
+                <span class="tag">Oxbridge対策</span>
+                <span class="tag">Aレベル</span>
+                <span class="tag">面接</span>
+                <span class="tag">パーソナルステートメント</span>
+              </div>
+              <p class="sc-bio">「Oxbridge出願は独自の戦略が必要です。UCAS出願から面接まで、私が全力でサポートします。」</p>
+              <div class="sc-footer">
+                <div class="sc-meta">
+                  <span>🟢 オンライン中</span>
+                  <span>今週空きあり</span>
+                </div>
+                <div class="sc-actions">
+                  <span class="sc-price">¥9,500<small>/回</small></span>
+                  <a href="booking.html" class="btn-primary" style="font-size:13px;padding:9px 20px;">予約する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-card">
+            <img src="https://i.pravatar.cc/88?img=5" alt="" class="sc-avatar" />
+            <div class="sc-body">
+              <div class="sc-header">
+                <div>
+                  <h3 class="sc-name">中村 賢二</h3>
+                  <p class="sc-uni">🎓 MIT · 電気工学 '26</p>
+                </div>
+                <div class="sc-rating">★ 4.8 <span>(76件)</span></div>
+              </div>
+              <div class="sc-tags">
+                <span class="tag">SAT数学</span>
+                <span class="tag">物理</span>
+                <span class="tag">理系エッセイ</span>
+              </div>
+              <p class="sc-bio">「日本の高校からMITへ。その道のりで得た全ての知識と経験をあなたにシェアします。」</p>
+              <div class="sc-footer">
+                <div class="sc-meta">
+                  <span>⚫ 今日 18:00〜</span>
+                  <span>今週空きあり</span>
+                  <span>日本語ネイティブ</span>
+                </div>
+                <div class="sc-actions">
+                  <span class="sc-price">¥7,500<small>/回</small></span>
+                  <a href="booking.html" class="btn-primary" style="font-size:13px;padding:9px 20px;">予約する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-card">
+            <img src="https://i.pravatar.cc/88?img=47" alt="" class="sc-avatar" />
+            <div class="sc-body">
+              <div class="sc-header">
+                <div>
+                  <h3 class="sc-name">Sofia Chen</h3>
+                  <p class="sc-uni">🎓 Stanford University · 経済学 '25</p>
+                </div>
+                <div class="sc-rating">★ 4.9 <span>(112件)</span></div>
+              </div>
+              <div class="sc-tags">
+                <span class="tag">Common App</span>
+                <span class="tag">課外活動</span>
+                <span class="tag">ACT</span>
+                <span class="tag">スタンフォード対策</span>
+              </div>
+              <p class="sc-bio">「あなたのストーリーが合否を決めます。誰も書けない唯一無二のエッセイを一緒に作りましょう。」</p>
+              <div class="sc-footer">
+                <div class="sc-meta">
+                  <span>🟡 今日 20:00〜</span>
+                  <span>今週空きあり</span>
+                </div>
+                <div class="sc-actions">
+                  <span class="sc-price">¥10,000<small>/回</small></span>
+                  <a href="booking.html" class="btn-primary" style="font-size:13px;padding:9px 20px;">予約する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="search-card">
+            <img src="https://i.pravatar.cc/88?img=20" alt="" class="sc-avatar" />
+            <div class="sc-body">
+              <div class="sc-header">
+                <div>
+                  <h3 class="sc-name">Ravi Kumar</h3>
+                  <p class="sc-uni">🎓 NUS · 医学部 '26</p>
+                </div>
+                <div class="sc-rating">★ 4.7 <span>(58件)</span></div>
+              </div>
+              <div class="sc-tags">
+                <span class="tag">医学部対策</span>
+                <span class="tag">生物</span>
+                <span class="tag">IELTS</span>
+              </div>
+              <p class="sc-bio">「NUS医学部はアジアで最も競争が激しいプログラムのひとつ。私が入試の全てを教えます。」</p>
+              <div class="sc-footer">
+                <div class="sc-meta">
+                  <span>⚫ 明後日〜</span>
+                  <span>今月空きあり</span>
+                </div>
+                <div class="sc-actions">
+                  <span class="sc-price">¥6,500<small>/回</small></span>
+                  <a href="booking.html" class="btn-primary" style="font-size:13px;padding:9px 20px;">予約する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="load-more">
+          <button class="btn-ghost-dark" style="width:auto;padding:12px 40px;">さらに読み込む</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>レッスン — ELITE TUTOR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="lesson-body">
+
+  <!-- TOP BAR -->
+  <div class="lesson-topbar">
+    <a href="dashboard.html" class="sidebar-logo" style="font-size:16px;">ELITE<span>TUTOR</span></a>
+    <div class="lesson-topbar-center">
+      <div class="lesson-info">
+        <img src="https://i.pravatar.cc/32?img=11" alt="" class="lesson-tutor-thumb" />
+        <div>
+          <p class="lesson-tutor-name">James Wilson</p>
+          <p class="lesson-subject">📝 Common Appエッセイ レビュー</p>
+        </div>
+      </div>
+      <div class="lesson-timer">
+        <span class="timer-dot"></span> <span class="timer-text">00:24:37</span>
+      </div>
+    </div>
+    <div class="lesson-topbar-actions">
+      <button class="lesson-btn">🔒 録画中</button>
+      <button class="lesson-btn lesson-btn--danger">📞 終了</button>
+    </div>
+  </div>
+
+  <!-- LESSON LAYOUT -->
+  <div class="lesson-layout">
+
+    <!-- VIDEO AREA -->
+    <div class="lesson-main">
+      <div class="video-area">
+        <!-- Main video (tutor) -->
+        <div class="video-main">
+          <div class="video-placeholder">
+            <img src="https://i.pravatar.cc/200?img=11" alt="" class="video-avatar-large" />
+            <p class="video-name">James Wilson</p>
+            <p class="video-label">Harvard University</p>
+          </div>
+          <!-- Self view -->
+          <div class="video-self">
+            <img src="https://i.pravatar.cc/80?img=44" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />
+            <p class="video-self-name">鈴木 ゆき（あなた）</p>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="video-controls">
+          <button class="ctrl-btn">🎤<span>ミュート</span></button>
+          <button class="ctrl-btn">📷<span>カメラオフ</span></button>
+          <button class="ctrl-btn">🖥<span>画面共有</span></button>
+          <button class="ctrl-btn">🖋<span>ホワイトボード</span></button>
+          <button class="ctrl-btn">⚙️<span>設定</span></button>
+          <button class="ctrl-btn ctrl-btn--danger">📞<span>終了</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="lesson-sidebar">
+
+      <!-- TABS -->
+      <div class="lesson-tabs">
+        <button class="lesson-tab active">メモ</button>
+        <button class="lesson-tab">チャット</button>
+        <button class="lesson-tab">資料</button>
+        <button class="lesson-tab">AI要約</button>
+      </div>
+
+      <!-- NOTES TAB -->
+      <div class="lesson-panel">
+
+        <div class="lesson-notes-header">
+          <p class="lesson-panel-title">📝 セッションメモ</p>
+          <span class="auto-save">自動保存済み ✓</span>
+        </div>
+        <textarea class="lesson-notes" placeholder="ここにメモを入力...（自動保存されます）">
+【Jamesのフィードバック】
+- 冒頭のフック：もっと具体的なエピソードから始めること
+- 「多様性への興味」→「なぜHarvardでなければならないか」を明確に
+- 3段落目：エビデンスとして具体的な数字を入れると強い
+- 結末：将来のビジョンをもっと大胆に
+
+【次回までのアクション】
+□ 冒頭を書き直す（エピソード型）
+□ Why Harvard? 200字で言語化
+□ 3段落目に統計データを追加
+        </textarea>
+
+        <div class="ai-summary-box">
+          <div class="ai-badge">🤖 AI要約（リアルタイム）</div>
+          <p>Jamesは冒頭のフック強化とWhy Harvard?の明確化を指摘。3段落目への具体的なデータ追加と、将来ビジョンの大胆な表現を推奨しました。</p>
+        </div>
+
+        <div class="lesson-actions-row">
+          <p class="lesson-panel-title" style="margin-bottom:12px;">📎 共有資料</p>
+          <div class="shared-doc">
+            <span>📄</span>
+            <div>
+              <p class="doc-name">Common_App_Essay_v3.docx</p>
+              <p class="doc-meta">アップロード済み · 24KB</p>
+            </div>
+            <button class="btn-sm-ghost">開く</button>
+          </div>
+          <div class="shared-doc">
+            <span>📄</span>
+            <div>
+              <p class="doc-name">Harvard_Essay_Tips.pdf</p>
+              <p class="doc-meta">Jamesから共有 · 156KB</p>
+            </div>
+            <button class="btn-sm-ghost">開く</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <p class="lesson-panel-title" style="margin-bottom:12px;">💬 チャット</p>
+          <div class="chat-messages">
+            <div class="chat-msg chat-msg--tutor">
+              <img src="https://i.pravatar.cc/28?img=11" alt="" class="chat-avatar" />
+              <div class="chat-bubble">
+                冒頭は「具体的な瞬間」から始めるといいです。例えばどんな経験がありますか？
+              </div>
+            </div>
+            <div class="chat-msg chat-msg--me">
+              <div class="chat-bubble chat-bubble--me">
+                中学の時に国際交流プログラムに参加して、英語でプレゼンした経験があります
+              </div>
+            </div>
+            <div class="chat-msg chat-msg--tutor">
+              <img src="https://i.pravatar.cc/28?img=11" alt="" class="chat-avatar" />
+              <div class="chat-bubble">
+                それです！その瞬間の感情から書き始めると強いフックになります ✨
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" placeholder="メッセージを送る..." />
+            <button class="chat-send">→</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

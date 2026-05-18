@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELITE TUTOR — World's Top University Students, Your Personal Tutor</title>
+  <title>ELITE TUTOR — 世界トップ大学生があなたの家庭教師に</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,14 +16,14 @@
     <div class="nav-inner">
       <a href="#" class="logo">ELITE<span>TUTOR</span></a>
       <ul class="nav-links">
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#tutors">Tutors</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#universities">Universities</a></li>
+        <li><a href="#how">使い方</a></li>
+        <li><a href="#tutors">チューター</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#universities">対応大学</a></li>
       </ul>
       <div class="nav-cta">
-        <a href="#" class="btn-ghost">Log in</a>
-        <a href="#" class="btn-primary">Get Started</a>
+        <a href="dashboard.html" class="btn-ghost">ログイン</a>
+        <a href="dashboard.html" class="btn-primary">無料で始める</a>
       </div>
     </div>
   </nav>
@@ -38,61 +38,46 @@
     <div class="container">
       <div class="hero-badges">
         <span class="badge badge--gold">🎓 Harvard · Oxford · NUS</span>
-        <span class="badge badge--new">Now accepting students</span>
+        <span class="badge badge--new">生徒募集中</span>
       </div>
       <h1 class="hero-title">
-        Learn from students<br />
-        at the world's<br />
-        <em>top universities.</em>
+        世界トップ大学の学生が、<br />
+        あなたの<em>専属チューター</em>になる。
       </h1>
       <p class="hero-sub">
-        1-on-1 mentorship from Harvard, Oxford, and NUS students.<br />
-        From English & essays to full admission strategy — all online.
+        Harvard・Oxford・NUSに在籍する学生から1対1で学ぶ。<br />
+        英語・エッセイ・面接・出願戦略まで、完全オンラインで対応。
       </p>
 
-      <!-- Search bar -->
       <div class="search-bar">
         <div class="search-field">
           <span class="search-icon">🔍</span>
-          <input type="text" placeholder="Subject (e.g. English Essay, SAT Math…)" />
+          <input type="text" placeholder="科目（例：英語エッセイ、SAT数学…）" />
         </div>
         <div class="search-divider"></div>
         <div class="search-field">
           <span class="search-icon">🎓</span>
-          <input type="text" placeholder="Target university" />
+          <input type="text" placeholder="目標大学" />
         </div>
         <div class="search-divider"></div>
         <div class="search-field">
           <span class="search-icon">📅</span>
-          <input type="text" placeholder="Availability" />
+          <input type="text" placeholder="希望日時" />
         </div>
-        <button class="btn-search">Find Tutor</button>
+        <a href="search.html" class="btn-search">チューターを探す</a>
       </div>
 
       <div class="hero-stats">
-        <div class="stat">
-          <strong>1,200+</strong>
-          <span>Top-uni tutors</span>
-        </div>
+        <div class="stat"><strong>1,200+</strong><span>在籍チューター</span></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <strong>98%</strong>
-          <span>Satisfaction rate</span>
-        </div>
+        <div class="stat"><strong>98%</strong><span>満足度</span></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <strong>40+</strong>
-          <span>Countries reached</span>
-        </div>
+        <div class="stat"><strong>40+</strong><span>対応国</span></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <strong>¥3,000〜</strong>
-          <span>Per session</span>
-        </div>
+        <div class="stat"><strong>¥3,000〜</strong><span>1セッション</span></div>
       </div>
     </div>
 
-    <!-- floating cards -->
     <div class="float-card float-card--1">
       <img src="https://i.pravatar.cc/48?img=12" alt="tutor" class="float-avatar" />
       <div>
@@ -104,8 +89,8 @@
     <div class="float-card float-card--2">
       <div class="float-badge-icon">🎉</div>
       <div>
-        <p class="float-event">Accepted to Oxford!</p>
-        <p class="float-sub2">Yuki S. · 3 months of prep</p>
+        <p class="float-event">Oxford合格！</p>
+        <p class="float-sub2">鈴木 Y. · 3ヶ月間の受講</p>
       </div>
     </div>
     <div class="float-card float-card--3">
@@ -121,7 +106,7 @@
   <!-- ========== UNIVERSITY LOGOS ========== -->
   <section class="unis-bar">
     <div class="container">
-      <p class="unis-label">Tutors from</p>
+      <p class="unis-label">在籍チューターの出身大学</p>
       <div class="unis-logos">
         <span class="uni-pill">Harvard University</span>
         <span class="uni-pill">University of Oxford</span>
@@ -138,28 +123,28 @@
   <!-- ========== HOW IT WORKS ========== -->
   <section class="how" id="how">
     <div class="container">
-      <div class="section-label">How it works</div>
-      <h2 class="section-title">From search to <em>first lesson</em><br />in 3 steps.</h2>
+      <div class="section-label">使い方</div>
+      <h2 class="section-title">3ステップで、<em>初回レッスン</em>まで。</h2>
       <div class="steps">
         <div class="step">
           <div class="step-num">01</div>
           <div class="step-icon">🔍</div>
-          <h3>Find your tutor</h3>
-          <p>Browse tutors by subject, university, availability, and price. Filter by target school or exam type.</p>
+          <h3>チューターを探す</h3>
+          <p>科目・大学・空き時間・料金でフィルタリング。目標校や試験種別でも絞り込めます。</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
           <div class="step-num">02</div>
           <div class="step-icon">💬</div>
-          <h3>Book a trial session</h3>
-          <p>Try a 30-min intro session. No commitment needed — switch tutors anytime.</p>
+          <h3>体験セッションを予約</h3>
+          <p>30分の体験レッスンでお試し。コミットなし・いつでもチューター変更可能。</p>
         </div>
         <div class="step-arrow">→</div>
         <div class="step">
           <div class="step-num">03</div>
           <div class="step-icon">🚀</div>
-          <h3>Start your journey</h3>
-          <p>Get 1-on-1 coaching on essays, exams, interviews, and full admission strategy.</p>
+          <h3>合格への道を歩む</h3>
+          <p>エッセイ・試験・面接・出願戦略まで、1対1でトータルサポート。</p>
         </div>
       </div>
     </div>
@@ -168,41 +153,38 @@
   <!-- ========== TUTOR CARDS ========== -->
   <section class="tutors-section" id="tutors">
     <div class="container">
-      <div class="section-label">Featured tutors</div>
+      <div class="section-label">注目のチューター</div>
       <div class="tutors-header">
-        <h2 class="section-title">Meet your <em>world-class</em> tutors.</h2>
+        <h2 class="section-title">世界トップ大学生の<em>チューター</em>に出会う。</h2>
         <div class="filter-pills">
-          <button class="pill active">All</button>
-          <button class="pill">English</button>
-          <button class="pill">Essay</button>
-          <button class="pill">Interview</button>
-          <button class="pill">STEM</button>
+          <button class="pill active">すべて</button>
+          <button class="pill">英語</button>
+          <button class="pill">エッセイ</button>
+          <button class="pill">面接対策</button>
+          <button class="pill">理系科目</button>
           <button class="pill">SAT / ACT</button>
         </div>
       </div>
 
       <div class="tutor-grid">
-
         <div class="tutor-card tutor-card--featured">
           <div class="tutor-card-top">
             <img src="https://i.pravatar.cc/120?img=11" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge">⭐ Top Tutor</div>
+            <div class="tutor-badge">⭐ 人気チューター</div>
             <div class="tutor-online"></div>
           </div>
           <div class="tutor-card-body">
             <h3 class="tutor-name">James Wilson</h3>
-            <p class="tutor-uni">🎓 Harvard University · Computer Science '26</p>
+            <p class="tutor-uni">🎓 Harvard University · コンピュータサイエンス '26</p>
             <div class="tutor-tags">
-              <span class="tag">Essay Writing</span>
-              <span class="tag">SAT Math</span>
-              <span class="tag">Interview Prep</span>
+              <span class="tag">エッセイ</span><span class="tag">SAT数学</span><span class="tag">面接対策</span>
             </div>
-            <p class="tutor-bio">"I help students craft stories that get them into their dream schools. 15 of my students are now at Ivy League universities."</p>
+            <p class="tutor-bio">「15人の生徒をアイビーリーグに送り込んできました。あなたの夢を一緒に叶えましょう。」</p>
             <div class="tutor-footer">
-              <div class="tutor-rating">★ 5.0 <span class="review-count">(124 reviews)</span></div>
-              <div class="tutor-price">¥8,000 <span>/session</span></div>
+              <div class="tutor-rating">★ 5.0 <span class="review-count">(124件)</span></div>
+              <div class="tutor-price">¥8,000 <span>/回</span></div>
             </div>
-            <button class="btn-book">Book Trial Session</button>
+            <a href="booking.html" class="btn-book">体験セッションを予約</a>
           </div>
         </div>
 
@@ -216,16 +198,14 @@
             <h3 class="tutor-name">Aisha Mohammed</h3>
             <p class="tutor-uni">🎓 University of Oxford · PPE '25</p>
             <div class="tutor-tags">
-              <span class="tag">Oxbridge Essays</span>
-              <span class="tag">A-Levels</span>
-              <span class="tag">Interview</span>
+              <span class="tag">Oxbridge対策</span><span class="tag">Aレベル</span><span class="tag">面接</span>
             </div>
-            <p class="tutor-bio">"Oxbridge applications require a very specific approach. I'll walk you through every step."</p>
+            <p class="tutor-bio">「Oxbridge出願は独自の戦略が必要。私が一歩一歩サポートします。」</p>
             <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.9 <span class="review-count">(98 reviews)</span></div>
-              <div class="tutor-price">¥9,500 <span>/session</span></div>
+              <div class="tutor-rating">★ 4.9 <span class="review-count">(98件)</span></div>
+              <div class="tutor-price">¥9,500 <span>/回</span></div>
             </div>
-            <button class="btn-book">Book Trial Session</button>
+            <a href="booking.html" class="btn-book">体験セッションを予約</a>
           </div>
         </div>
 
@@ -235,19 +215,17 @@
             <div class="tutor-badge tutor-badge--mit">MIT</div>
           </div>
           <div class="tutor-card-body">
-            <h3 class="tutor-name">Kenji Nakamura</h3>
-            <p class="tutor-uni">🎓 MIT · Electrical Engineering '26</p>
+            <h3 class="tutor-name">中村 賢二</h3>
+            <p class="tutor-uni">🎓 MIT · 電気工学 '26</p>
             <div class="tutor-tags">
-              <span class="tag">SAT Math</span>
-              <span class="tag">Physics</span>
-              <span class="tag">STEM Essay</span>
+              <span class="tag">SAT数学</span><span class="tag">物理</span><span class="tag">理系エッセイ</span>
             </div>
-            <p class="tutor-bio">"From a Japanese high school to MIT — I know exactly what it takes and will share every secret."</p>
+            <p class="tutor-bio">「日本の高校からMITへ。その道のりで得た全てをシェアします。」</p>
             <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.8 <span class="review-count">(76 reviews)</span></div>
-              <div class="tutor-price">¥7,500 <span>/session</span></div>
+              <div class="tutor-rating">★ 4.8 <span class="review-count">(76件)</span></div>
+              <div class="tutor-price">¥7,500 <span>/回</span></div>
             </div>
-            <button class="btn-book">Book Trial Session</button>
+            <a href="booking.html" class="btn-book">体験セッションを予約</a>
           </div>
         </div>
 
@@ -258,18 +236,16 @@
           </div>
           <div class="tutor-card-body">
             <h3 class="tutor-name">Sofia Chen</h3>
-            <p class="tutor-uni">🎓 Stanford University · Economics '25</p>
+            <p class="tutor-uni">🎓 Stanford University · 経済学 '25</p>
             <div class="tutor-tags">
-              <span class="tag">Common App</span>
-              <span class="tag">Extracurriculars</span>
-              <span class="tag">ACT</span>
+              <span class="tag">Common App</span><span class="tag">課外活動</span><span class="tag">ACT</span>
             </div>
-            <p class="tutor-bio">"Your story matters more than your grades. Let's craft an application that stands out."</p>
+            <p class="tutor-bio">「あなたのストーリーが合否を決める。一緒に唯一無二の出願書類を作りましょう。」</p>
             <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.9 <span class="review-count">(112 reviews)</span></div>
-              <div class="tutor-price">¥10,000 <span>/session</span></div>
+              <div class="tutor-rating">★ 4.9 <span class="review-count">(112件)</span></div>
+              <div class="tutor-price">¥10,000 <span>/回</span></div>
             </div>
-            <button class="btn-book">Book Trial Session</button>
+            <a href="booking.html" class="btn-book">体験セッションを予約</a>
           </div>
         </div>
 
@@ -280,30 +256,27 @@
           </div>
           <div class="tutor-card-body">
             <h3 class="tutor-name">Ravi Kumar</h3>
-            <p class="tutor-uni">🎓 NUS · Medicine '26</p>
+            <p class="tutor-uni">🎓 NUS · 医学部 '26</p>
             <div class="tutor-tags">
-              <span class="tag">Medical School</span>
-              <span class="tag">Biology</span>
-              <span class="tag">IELTS</span>
+              <span class="tag">医学部対策</span><span class="tag">生物</span><span class="tag">IELTS</span>
             </div>
-            <p class="tutor-bio">"NUS Medicine is one of Asia's most competitive programs. I'll show you how to get in."</p>
+            <p class="tutor-bio">「アジアトップの医学部への道。私が全部教えます。」</p>
             <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.7 <span class="review-count">(58 reviews)</span></div>
-              <div class="tutor-price">¥6,500 <span>/session</span></div>
+              <div class="tutor-rating">★ 4.7 <span class="review-count">(58件)</span></div>
+              <div class="tutor-price">¥6,500 <span>/回</span></div>
             </div>
-            <button class="btn-book">Book Trial Session</button>
+            <a href="booking.html" class="btn-book">体験セッションを予約</a>
           </div>
         </div>
 
         <div class="tutor-card tutor-card--cta">
           <div class="tutor-cta-inner">
             <div class="tutor-cta-icon">🌍</div>
-            <h3>1,200+ tutors<br />from 30+ top universities</h3>
-            <p>Find the perfect match for your goals, schedule, and budget.</p>
-            <a href="#" class="btn-primary">Browse All Tutors →</a>
+            <h3>1,200人以上のチューターが<br />30以上のトップ大学から参加中</h3>
+            <p>目標・スケジュール・予算に合わせてぴったりの一人を見つけよう。</p>
+            <a href="search.html" class="btn-primary">全チューターを見る →</a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -311,14 +284,13 @@
   <!-- ========== BENTO FEATURES ========== -->
   <section class="features">
     <div class="container">
-      <div class="section-label">Why Elite Tutor</div>
-      <h2 class="section-title">Everything you need to<br /><em>get into your dream school.</em></h2>
+      <div class="section-label">選ばれる理由</div>
+      <h2 class="section-title">夢の大学合格に必要な<br /><em>すべてが揃っている。</em></h2>
       <div class="bento-grid">
-
         <div class="bento bento--wide bento--dark">
           <div class="bento-text">
-            <h3>Learn from the<br />actual insiders.</h3>
-            <p>Our tutors didn't just study at top universities — they got in. They know the essays, interviews, and extracurriculars that made the difference.</p>
+            <h3>「合格した当事者」から<br />直接学べる。</h3>
+            <p>私たちのチューターは単にトップ大学に在籍しているだけでなく、実際に合格を勝ち取った本人。どのエッセイが効いたか、面接で何を聞かれたか——内側の情報を持っています。</p>
           </div>
           <div class="bento-visual bento-visual--insiders">
             <div class="avatar-stack">
@@ -329,42 +301,42 @@
               <img src="https://i.pravatar.cc/60?img=20" alt="" />
               <span class="avatar-more">+1,195</span>
             </div>
-            <p class="insider-label">Verified top-university students</p>
+            <p class="insider-label">認定済みトップ大学在籍チューター</p>
           </div>
         </div>
 
         <div class="bento bento--accent">
           <span class="bento-icon">🗓️</span>
-          <h3>Flexible scheduling</h3>
-          <p>Book sessions that fit your timezone — tutors available across all time zones, 7 days a week.</p>
+          <h3>柔軟なスケジュール</h3>
+          <p>タイムゾーンを問わず予約可能。週7日、世界中のチューターがあなたを待っています。</p>
         </div>
 
         <div class="bento">
           <span class="bento-icon">📝</span>
-          <h3>Essay & Application review</h3>
-          <p>Get line-by-line feedback on your Common App, personal statement, and supplemental essays.</p>
+          <h3>エッセイ・出願書類レビュー</h3>
+          <p>Common App・パーソナルステートメント・補足エッセイまで、一文一文フィードバック。</p>
         </div>
 
         <div class="bento">
           <span class="bento-icon">🎤</span>
-          <h3>Interview coaching</h3>
-          <p>Practice real Oxbridge and Ivy League-style interviews with tutors who've been through it.</p>
+          <h3>面接コーチング</h3>
+          <p>実際にOxbridge・アイビーリーグの面接を経験したチューターと模擬面接を繰り返す。</p>
         </div>
 
         <div class="bento bento--wide">
           <div class="bento-text">
-            <h3>Track your progress<br />end-to-end.</h3>
-            <p>Your personalized dashboard tracks milestones, deadlines, and tutor feedback — all in one place.</p>
+            <h3>進捗をまるごと<br />一画面で管理。</h3>
+            <p>パーソナライズされたダッシュボードで、マイルストーン・締切・チューターのフィードバックを一元管理。</p>
           </div>
           <div class="bento-visual bento-visual--progress">
             <div class="progress-bar-demo">
-              <div class="pb-label"><span>Common App Essay</span><span>92%</span></div>
+              <div class="pb-label"><span>Common Appエッセイ</span><span>92%</span></div>
               <div class="pb-track"><div class="pb-fill" style="width:92%"></div></div>
-              <div class="pb-label"><span>SAT Math</span><span>78%</span></div>
+              <div class="pb-label"><span>SAT数学</span><span>78%</span></div>
               <div class="pb-track"><div class="pb-fill" style="width:78%"></div></div>
-              <div class="pb-label"><span>Interview Prep</span><span>55%</span></div>
+              <div class="pb-label"><span>面接対策</span><span>55%</span></div>
               <div class="pb-track"><div class="pb-fill" style="width:55%"></div></div>
-              <div class="pb-label"><span>Extracurriculars</span><span>40%</span></div>
+              <div class="pb-label"><span>課外活動整理</span><span>40%</span></div>
               <div class="pb-track"><div class="pb-fill" style="width:40%"></div></div>
             </div>
           </div>
@@ -372,16 +344,15 @@
 
         <div class="bento bento--dark">
           <span class="bento-icon">💰</span>
-          <h3>Up to 10× cheaper<br />than traditional agents</h3>
-          <p>No middlemen. Pay your tutor directly, starting from ¥3,000/session.</p>
+          <h3>留学エージェントの<br />1/10以下の費用</h3>
+          <p>中間業者なし。チューターに直接支払い。¥3,000/回から始められます。</p>
         </div>
 
         <div class="bento bento--accent2">
           <span class="bento-icon">🌐</span>
-          <h3>100% online</h3>
-          <p>Learn from anywhere in the world. All you need is a browser.</p>
+          <h3>完全オンライン</h3>
+          <p>ブラウザさえあればどこからでも受講可能。国境のない学習環境。</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -389,49 +360,47 @@
   <!-- ========== TESTIMONIALS ========== -->
   <section class="testimonials">
     <div class="container">
-      <div class="section-label">Success stories</div>
-      <h2 class="section-title">Students who made it <em>happen.</em></h2>
+      <div class="section-label">合格体験談</div>
+      <h2 class="section-title">夢を<em>掴んだ</em>生徒たち。</h2>
       <div class="testimonial-grid">
-
         <div class="testimonial">
           <div class="testimonial-top">
             <img src="https://i.pravatar.cc/56?img=44" alt="" class="t-avatar" />
             <div>
-              <p class="t-name">Yuki Shimizu</p>
+              <p class="t-name">鈴木 ゆき</p>
               <p class="t-school">→ University of Oxford, PPE</p>
             </div>
             <div class="t-stars">★★★★★</div>
           </div>
-          <p class="t-quote">"My tutor Aisha helped me restructure my personal statement in just 3 sessions. I honestly don't think I would've gotten in without her."</p>
-          <div class="t-tag">Essay Writing · Interview Prep</div>
+          <p class="t-quote">「Aishaのサポートで3回のセッションでパーソナルステートメントを全面改稿。彼女がいなければ合格できなかったと思います。」</p>
+          <div class="t-tag">エッセイ · 面接対策</div>
         </div>
 
         <div class="testimonial testimonial--featured">
           <div class="testimonial-top">
             <img src="https://i.pravatar.cc/56?img=60" alt="" class="t-avatar" />
             <div>
-              <p class="t-name">Hana Park</p>
+              <p class="t-name">朴 ハナ</p>
               <p class="t-school">→ Harvard University, Economics</p>
             </div>
             <div class="t-stars">★★★★★</div>
           </div>
-          <p class="t-quote">"James understood exactly what Harvard was looking for. His insights were miles ahead of any agency I'd tried before — and 10× cheaper."</p>
-          <div class="t-tag">Common App · Extracurriculars</div>
+          <p class="t-quote">「Jamesは私が今まで試したどのエージェントよりも具体的で、費用は10分の1以下。Harvardが求めるものを完全に理解していました。」</p>
+          <div class="t-tag">Common App · 課外活動</div>
         </div>
 
         <div class="testimonial">
           <div class="testimonial-top">
             <img src="https://i.pravatar.cc/56?img=25" alt="" class="t-avatar" />
             <div>
-              <p class="t-name">Ren Tanaka</p>
+              <p class="t-name">田中 蓮</p>
               <p class="t-school">→ MIT, Computer Science</p>
             </div>
             <div class="t-stars">★★★★★</div>
           </div>
-          <p class="t-quote">"Kenji's SAT Math sessions were incredibly targeted. He knew exactly which question types MIT would care about."</p>
-          <div class="t-tag">SAT Math · STEM Essay</div>
+          <p class="t-quote">「賢二さんのSAT数学セッションは的確すぎて驚きました。MITが重視するポイントを完璧に把握していた。」</p>
+          <div class="t-tag">SAT数学 · 理系エッセイ</div>
         </div>
-
       </div>
     </div>
   </section>
@@ -439,61 +408,59 @@
   <!-- ========== PRICING ========== -->
   <section class="pricing" id="pricing">
     <div class="container">
-      <div class="section-label">Pricing</div>
-      <h2 class="section-title">Simple, <em>transparent</em> pricing.</h2>
-      <p class="pricing-sub">No hidden fees. Cancel anytime.</p>
+      <div class="section-label">料金プラン</div>
+      <h2 class="section-title">シンプルで<em>明確な</em>料金体系。</h2>
+      <p class="pricing-sub">隠れた費用なし。いつでもキャンセル可能。</p>
 
       <div class="pricing-grid">
-
         <div class="plan">
           <div class="plan-header">
-            <p class="plan-name">Starter</p>
-            <div class="plan-price">¥3,000<span>/session</span></div>
-            <p class="plan-desc">Single sessions — try before you commit</p>
+            <p class="plan-name">スターター</p>
+            <div class="plan-price">¥3,000〜<span>/回</span></div>
+            <p class="plan-desc">単発セッション — まず試してみたい方に</p>
           </div>
           <ul class="plan-features">
-            <li>✓ 1-on-1 session (60 min)</li>
-            <li>✓ Any subject or tutor</li>
-            <li>✓ Session notes & recording</li>
-            <li>✓ Switch tutors anytime</li>
+            <li>✓ 1対1セッション（60分）</li>
+            <li>✓ 全科目・全チューター対象</li>
+            <li>✓ セッションメモ・録画</li>
+            <li>✓ チューター変更自由</li>
           </ul>
-          <a href="#" class="btn-ghost-dark">Book a session</a>
+          <a href="booking.html" class="btn-ghost-dark">セッションを予約</a>
         </div>
 
         <div class="plan plan--featured">
-          <div class="plan-badge">Most Popular</div>
+          <div class="plan-badge">人気No.1</div>
           <div class="plan-header">
-            <p class="plan-name">Monthly</p>
-            <div class="plan-price">¥29,800<span>/month</span></div>
-            <p class="plan-desc">8 sessions/month + full mentoring</p>
+            <p class="plan-name">月額プラン</p>
+            <div class="plan-price">¥29,800<span>/月</span></div>
+            <p class="plan-desc">月8回 + メンタリング込み</p>
           </div>
           <ul class="plan-features">
-            <li>✓ 8 × 60-min sessions</li>
-            <li>✓ Priority tutor matching</li>
-            <li>✓ Essay & application review</li>
-            <li>✓ Progress dashboard</li>
-            <li>✓ Community access</li>
+            <li>✓ 月8回 × 60分セッション</li>
+            <li>✓ 優先チューターマッチング</li>
+            <li>✓ エッセイ・書類レビュー</li>
+            <li>✓ 進捗ダッシュボード</li>
+            <li>✓ コミュニティ参加</li>
           </ul>
-          <a href="#" class="btn-primary">Get Started</a>
+          <a href="dashboard.html" class="btn-primary">今すぐ始める</a>
         </div>
 
         <div class="plan">
           <div class="plan-header">
-            <p class="plan-name">Admission Package</p>
-            <div class="plan-price">¥298,000<span> total</span></div>
-            <p class="plan-desc">Full-service university admission coaching</p>
+            <p class="plan-name">合格パッケージ</p>
+            <div class="plan-price">¥298,000<span> 一括</span></div>
+            <p class="plan-desc">海外大学合格まで完全サポート</p>
           </div>
           <ul class="plan-features">
-            <li>✓ Unlimited sessions (6 months)</li>
-            <li>✓ Dedicated admission strategist</li>
-            <li>✓ Complete essay support</li>
-            <li>✓ Interview coaching</li>
-            <li>✓ Extracurricular strategy</li>
-            <li>✓ Acceptance guarantee policy</li>
+            <li>✓ 無制限セッション（6ヶ月）</li>
+            <li>✓ 専属アドミッションストラテジスト</li>
+            <li>✓ エッセイ完全サポート</li>
+            <li>✓ 面接コーチング</li>
+            <li>✓ 課外活動戦略</li>
+            <li>✓ 合格保証ポリシー</li>
           </ul>
-          <a href="#" class="btn-ghost-dark">Apply Now</a>
+          <a href="booking.html" class="btn-ghost-dark">申し込む</a>
         </div>
-
       </div>
     </div>
   </section>
@@ -503,11 +470,11 @@
     <div class="cta-orb cta-orb--1"></div>
     <div class="cta-orb cta-orb--2"></div>
     <div class="container">
-      <h2>Your dream university<br /><em>is one tutor away.</em></h2>
-      <p>Join 5,000+ students learning from the world's top university students.</p>
+      <h2>夢の大学は、<br /><em>チューター一人</em>で変わる。</h2>
+      <p>すでに5,000人以上の学生が世界トップ大学生から学んでいます。</p>
       <div class="cta-actions">
-        <a href="#" class="btn-primary btn-primary--large">Find My Tutor →</a>
-        <a href="#" class="btn-ghost-white">See all tutors</a>
+        <a href="search.html" class="btn-primary btn-primary--large">チューターを探す →</a>
+        <a href="#tutors" class="btn-ghost-white">チューター一覧を見る</a>
       </div>
     </div>
   </section>
@@ -518,7 +485,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a href="#" class="logo">ELITE<span>TUTOR</span></a>
-          <p>World's top university students,<br />your personal tutor.</p>
+          <p>世界トップ大学生が、<br />あなたの専属チューターに。</p>
           <div class="footer-social">
             <a href="#">𝕏</a>
             <a href="#">in</a>
@@ -527,32 +494,32 @@
         </div>
         <div class="footer-links">
           <div class="footer-col">
-            <p class="footer-col-title">Product</p>
-            <a href="#">Find a tutor</a>
-            <a href="#">Pricing</a>
-            <a href="#">How it works</a>
-            <a href="#">Community</a>
+            <p class="footer-col-title">サービス</p>
+            <a href="search.html">チューターを探す</a>
+            <a href="#pricing">料金プラン</a>
+            <a href="#how">使い方</a>
+            <a href="#">コミュニティ</a>
           </div>
           <div class="footer-col">
-            <p class="footer-col-title">Tutors</p>
-            <a href="#">Become a tutor</a>
-            <a href="#">Tutor guidelines</a>
-            <a href="#">Earnings</a>
+            <p class="footer-col-title">チューター向け</p>
+            <a href="#">チューター登録</a>
+            <a href="#">ガイドライン</a>
+            <a href="#">報酬について</a>
           </div>
           <div class="footer-col">
-            <p class="footer-col-title">Company</p>
-            <a href="#">About</a>
-            <a href="#">Blog</a>
-            <a href="#">Careers</a>
-            <a href="#">Contact</a>
+            <p class="footer-col-title">会社情報</p>
+            <a href="#">私たちについて</a>
+            <a href="#">ブログ</a>
+            <a href="#">採用情報</a>
+            <a href="#">お問い合わせ</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2025 Elite Tutor Inc. All rights reserved.</p>
         <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="#">プライバシーポリシー</a>
+          <a href="#">利用規約</a>
         </div>
       </div>
     </div>
