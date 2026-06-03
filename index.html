@@ -1,529 +1,1386 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELITE TUTOR — 世界トップ大学生があなたの家庭教師に</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ELITE TUTOR — Web App UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  html, body, #root { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: 'DM Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ece9e0;
+    color: #0e0e0f;
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; }
+  input { font-family: inherit; }
+</style>
 </head>
 <body>
+<div id="root"></div>
 
-  <!-- ========== NAV ========== -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#" class="logo">ELITE<span>TUTOR</span></a>
-      <ul class="nav-links">
-        <li><a href="#how">使い方</a></li>
-        <li><a href="#tutors">チューター</a></li>
-        <li><a href="#pricing">料金</a></li>
-        <li><a href="#universities">対応大学</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="dashboard.html" class="btn-ghost">ログイン</a>
-        <a href="dashboard.html" class="btn-primary">無料で始める</a>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- ── tokens ── -->
+<script type="text/babel">
+const C = {
+  bg: '#f7f6f2',
+  paper: '#ffffff',
+  ink: '#0e0e0f',
+  inkSoft: '#2a2a2e',
+  muted: '#7a7a85',
+  line: 'rgba(14, 14, 15, 0.10)',
+  lineSoft: 'rgba(14, 14, 15, 0.06)',
+  gold: '#b8952a',
+  goldSoft: '#e8c35a',
+  goldTint: 'rgba(184, 149, 42, 0.10)',
+  teal: '#1a6b5c',
+  tealTint: 'rgba(26, 107, 92, 0.10)',
+  red: '#c04040',
+  redTint: 'rgba(192, 64, 64, 0.10)',
+  amber: '#b97a18',
+  amberTint: 'rgba(185, 122, 24, 0.12)',
+  navy: '#0e0e0f',
+  navyAccent: '#1b1b1f',
+};
+
+function densityVars(d) {
+  if (d === 'compact') return { '--pad-card': '14px', '--pad-section': '20px', '--gap-row': '8px', '--gap-grid': '12px', '--row-h': '52px', '--font-body': '13px', '--font-h': '15px' };
+  if (d === 'comfy')   return { '--pad-card': '24px', '--pad-section': '36px', '--gap-row': '16px', '--gap-grid': '20px', '--row-h': '72px', '--font-body': '15px', '--font-h': '17px' };
+  return { '--pad-card': '18px', '--pad-section': '28px', '--gap-row': '12px', '--gap-grid': '16px', '--row-h': '60px', '--font-body': '14px', '--font-h': '16px' };
+}
+
+const fontDisplay = `'Cormorant Garamond', 'Noto Serif JP', Georgia, serif`;
+const fontBody = `'DM Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif`;
+
+Object.assign(window, { C, densityVars, fontDisplay, fontBody });
+</script>
+
+<!-- ── icons ── -->
+<script type="text/babel">
+const Icon = ({ d, size = 18, stroke = 1.6, fill = 'none', children, style }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor"
+       strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" style={{ flex: 'none', ...style }}>
+    {d ? <path d={d} /> : children}
+  </svg>
+);
+
+const I = {
+  dashboard: (p) => <Icon {...p}><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></Icon>,
+  search: (p) => <Icon {...p}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></Icon>,
+  list: (p) => <Icon {...p}><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></Icon>,
+  calendar: (p) => <Icon {...p}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></Icon>,
+  play: (p) => <Icon {...p}><path d="M5 4l14 8-14 8z" fill="currentColor" stroke="none"/></Icon>,
+  book: (p) => <Icon {...p}><path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2zM4 5v17"/></Icon>,
+  user: (p) => <Icon {...p}><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></Icon>,
+  settings: (p) => <Icon {...p}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></Icon>,
+  bell: (p) => <Icon {...p}><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></Icon>,
+  plus: (p) => <Icon {...p}><path d="M12 5v14M5 12h14"/></Icon>,
+  arrowRight: (p) => <Icon {...p}><path d="M5 12h14m-6-6 6 6-6 6"/></Icon>,
+  chevronRight: (p) => <Icon {...p}><path d="m9 6 6 6-6 6"/></Icon>,
+  check: (p) => <Icon {...p}><path d="m5 12 5 5L20 6"/></Icon>,
+  close: (p) => <Icon {...p}><path d="M6 6l12 12M18 6 6 18"/></Icon>,
+  star: (p) => <Icon {...p}><path d="m12 3 2.7 5.6 6.3.9-4.5 4.3 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.5l6.3-.9z" fill="currentColor" stroke="none"/></Icon>,
+  bookmark: (p) => <Icon {...p}><path d="M6 3h12v18l-6-4-6 4z"/></Icon>,
+  bookmarkFill: (p) => <Icon fill="currentColor" {...p}><path d="M6 3h12v18l-6-4-6 4z" stroke="none"/></Icon>,
+  flag: (p) => <Icon {...p}><path d="M4 21V4h13l-2 4 2 4H4"/></Icon>,
+  clock: (p) => <Icon {...p}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></Icon>,
+  filter: (p) => <Icon {...p}><path d="M3 5h18l-7 9v6l-4-2v-4z"/></Icon>,
+  grid: (p) => <Icon {...p}><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></Icon>,
+  trendUp: (p) => <Icon {...p}><path d="M3 17 9 11l4 4 8-8M14 7h7v7"/></Icon>,
+  dot: (p) => <Icon fill="currentColor" {...p}><circle cx="12" cy="12" r="4" stroke="none"/></Icon>,
+  more: (p) => <Icon {...p}><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></Icon>,
+};
+
+window.I = I;
+window.IconBase = Icon;
+</script>
+
+<!-- ── shared components ── -->
+<script type="text/babel">
+const StatusPill = ({ kind, children }) => {
+  const map = {
+    danger:  { bg: C.redTint,   fg: C.red,  bd: 'rgba(192,64,64,0.25)' },
+    warn:    { bg: C.amberTint, fg: C.amber, bd: 'rgba(185,122,24,0.25)' },
+    success: { bg: C.tealTint,  fg: C.teal,  bd: 'rgba(26,107,92,0.25)' },
+    neutral: { bg: 'rgba(14,14,15,0.05)', fg: C.muted, bd: C.line },
+    gold:    { bg: C.goldTint,  fg: C.gold,  bd: 'rgba(184,149,42,0.25)' },
+  };
+  const s = map[kind] || map.neutral;
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: 5,
+      padding: '3px 9px', borderRadius: 999,
+      background: s.bg, color: s.fg, border: `1px solid ${s.bd}`,
+      fontSize: 11.5, fontWeight: 500, letterSpacing: 0.2,
+      fontFamily: fontBody, whiteSpace: 'nowrap',
+    }}>{children}</span>
+  );
+};
+
+const Card = ({ children, style, accent, onClick, hoverable }) => {
+  const [hover, setHover] = React.useState(false);
+  return (
+    <div onClick={onClick}
+         onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+         style={{
+      background: C.paper, border: `1px solid ${C.line}`, borderRadius: 12,
+      padding: 'var(--pad-card)',
+      borderTop: accent ? `3px solid ${accent}` : `1px solid ${C.line}`,
+      cursor: onClick ? 'pointer' : 'default',
+      transition: 'border-color 160ms, box-shadow 160ms, transform 160ms',
+      boxShadow: hoverable && hover ? '0 2px 12px rgba(14,14,15,0.06)' : 'none',
+      ...style,
+    }}>{children}</div>
+  );
+};
+
+const Btn = ({ variant = 'primary', size = 'md', children, onClick, leftIcon, rightIcon, style, disabled }) => {
+  const sizes = {
+    sm: { p: '6px 10px', fs: 12.5, h: 28 },
+    md: { p: '9px 14px', fs: 13, h: 36 },
+    lg: { p: '12px 18px', fs: 14, h: 44 },
+  }[size];
+  const variants = {
+    primary: { bg: C.ink, fg: '#fff', bd: C.ink },
+    ghost:   { bg: 'transparent', fg: C.ink, bd: C.line },
+    action:  { bg: 'transparent', fg: C.gold, bd: 'transparent' },
+    gold:    { bg: C.gold, fg: '#fff', bd: C.gold },
+    danger:  { bg: 'transparent', fg: C.red, bd: 'rgba(192,64,64,0.3)' },
+  };
+  const v = variants[variant];
+  return (
+    <button onClick={onClick} disabled={disabled} style={{
+      display: 'inline-flex', alignItems: 'center', gap: 6,
+      padding: sizes.p, height: sizes.h, fontSize: sizes.fs,
+      fontFamily: fontBody, fontWeight: 500,
+      background: v.bg, color: v.fg, border: `1px solid ${v.bd}`,
+      borderRadius: 8, cursor: disabled ? 'not-allowed' : 'pointer',
+      opacity: disabled ? 0.5 : 1, whiteSpace: 'nowrap',
+      transition: 'background 140ms, transform 80ms', ...style,
+    }}>
+      {leftIcon}{children}{rightIcon}
+    </button>
+  );
+};
+
+const Avatar = ({ initial, size = 36, bg, fg = '#fff', style }) => (
+  <div style={{
+    width: size, height: size, borderRadius: '50%',
+    background: bg || C.navy, color: fg, flex: 'none',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontFamily: fontDisplay, fontSize: size * 0.42, fontWeight: 500,
+    letterSpacing: 0.3,
+    ...style,
+  }}>{initial}</div>
+);
+
+const UniMark = ({ letter, size = 40, bg = '#0e0e0f', fg = '#e8c35a' }) => (
+  <div style={{
+    width: size, height: size, borderRadius: 8,
+    background: bg, color: fg,
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontFamily: fontDisplay, fontSize: size * 0.5, fontWeight: 600,
+    flex: 'none',
+  }}>{letter}</div>
+);
+
+const ProgressBar = ({ value, color = C.gold, h = 5, bg = 'rgba(14,14,15,0.08)' }) => (
+  <div style={{ width: '100%', height: h, background: bg, borderRadius: 999, overflow: 'hidden' }}>
+    <div style={{ width: `${Math.max(0, Math.min(100, value))}%`, height: '100%', background: color, transition: 'width 240ms' }}/>
+  </div>
+);
+
+const SectionLabel = ({ children, action }) => (
+  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
+    <div style={{ fontFamily: fontDisplay, fontSize: 20, fontWeight: 500, color: C.ink, letterSpacing: 0.2 }}>{children}</div>
+    {action}
+  </div>
+);
+
+const Chip = ({ active, onClick, children, icon }) => (
+  <button onClick={onClick} style={{
+    display: 'inline-flex', alignItems: 'center', gap: 6,
+    padding: '6px 12px', borderRadius: 999,
+    fontSize: 12.5, fontWeight: 500, fontFamily: fontBody,
+    background: active ? C.ink : C.paper,
+    color: active ? '#fff' : C.inkSoft,
+    border: `1px solid ${active ? C.ink : C.line}`,
+    cursor: 'pointer', whiteSpace: 'nowrap',
+  }}>{icon}{children}</button>
+);
+
+const Tag = ({ children, color = C.muted }) => (
+  <span style={{ fontSize: 11, color, fontFamily: fontBody, fontWeight: 500, letterSpacing: 0.2 }}>{children}</span>
+);
+
+const Flag = ({ code }) => {
+  const map = { UK: '🇬🇧', US: '🇺🇸', AU: '🇦🇺', CA: '🇨🇦', MY: '🇲🇾', SG: '🇸🇬' };
+  return (
+    <span style={{
+      fontSize: 11.5, color: C.muted, fontFamily: fontBody, fontWeight: 500,
+      letterSpacing: 0.4, padding: '2px 7px',
+      border: `1px solid ${C.line}`, borderRadius: 4,
+    }}>{code}</span>
+  );
+};
+
+Object.assign(window, { StatusPill, Card, Btn, Avatar, UniMark, ProgressBar, SectionLabel, Chip, Tag, Flag });
+</script>
+
+<!-- ── shell ── -->
+<script type="text/babel">
+const NAV = [
+  { id: 'dashboard',    icon: I.dashboard, jp: 'ダッシュボード' },
+  { id: 'universities', icon: I.search,    jp: '大学を探す' },
+  { id: 'applications', icon: I.list,      jp: '出願管理' },
+  { id: 'schedule',     icon: I.calendar,  jp: 'スケジュール' },
+  { id: 'content',      icon: I.play,      jp: 'コンテンツ' },
+  { id: 'ielts',        icon: I.book,      jp: 'IELTS対策' },
+  { id: 'tutors',       icon: I.user,      jp: 'チューター' },
+];
+
+const Sidebar = ({ active, userName = '佐藤 結衣', onNav }) => (
+  <aside style={{
+    width: 220, height: '100%', background: C.navy, color: '#e8e6df',
+    display: 'flex', flexDirection: 'column', flex: 'none',
+    fontFamily: fontBody,
+  }}>
+    <div style={{ padding: '26px 22px 22px', borderBottom: '1px solid rgba(232,195,90,0.12)' }}>
+      <div style={{ fontFamily: fontDisplay, fontSize: 21, fontWeight: 600, letterSpacing: 3.6, color: '#fff' }}>ELITE</div>
+      <div style={{ fontFamily: fontDisplay, fontSize: 13, fontWeight: 500, letterSpacing: 8, color: C.goldSoft, marginTop: 2 }}>TUTOR</div>
+    </div>
+    <nav style={{ flex: 1, padding: '14px 10px', display: 'flex', flexDirection: 'column', gap: 2 }}>
+      {NAV.map(n => {
+        const isActive = n.id === active;
+        return (
+          <div key={n.id} onClick={() => onNav && onNav(n.id)} style={{
+            display: 'flex', alignItems: 'center', gap: 12,
+            padding: '10px 12px', borderRadius: 6,
+            color: isActive ? '#fff' : 'rgba(232,230,223,0.62)',
+            background: isActive ? 'rgba(232,195,90,0.08)' : 'transparent',
+            borderLeft: `2px solid ${isActive ? C.goldSoft : 'transparent'}`,
+            paddingLeft: 12, fontSize: 13, fontWeight: isActive ? 500 : 400,
+            cursor: 'pointer', transition: 'all 140ms',
+          }}>
+            <n.icon size={16} stroke={1.5}/>
+            <span>{n.jp}</span>
+          </div>
+        );
+      })}
+    </nav>
+    <div style={{ padding: '0 10px 12px' }}>
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 12,
+        padding: '10px 12px', borderRadius: 6,
+        color: 'rgba(232,230,223,0.62)', fontSize: 13, cursor: 'pointer',
+      }}>
+        <I.settings size={16} stroke={1.5}/>
+        <span>プロフィール / 設定</span>
       </div>
     </div>
-  </nav>
-
-  <!-- ========== HERO ========== -->
-  <section class="hero">
-    <div class="hero-bg">
-      <div class="hero-orb hero-orb--1"></div>
-      <div class="hero-orb hero-orb--2"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="container">
-      <div class="hero-badges">
-        <span class="badge badge--gold">🎓 Harvard · Oxford · NUS</span>
-        <span class="badge badge--new">生徒募集中</span>
-      </div>
-      <h1 class="hero-title">
-        世界トップ大学の学生が、<br />
-        あなたの<em>専属チューター</em>になる。
-      </h1>
-      <p class="hero-sub">
-        Harvard・Oxford・NUSに在籍する学生から1対1で学ぶ。<br />
-        英語・エッセイ・面接・出願戦略まで、完全オンラインで対応。
-      </p>
-
-      <div class="search-bar">
-        <div class="search-field">
-          <span class="search-icon">🔍</span>
-          <input type="text" placeholder="科目（例：英語エッセイ、SAT数学…）" />
-        </div>
-        <div class="search-divider"></div>
-        <div class="search-field">
-          <span class="search-icon">🎓</span>
-          <input type="text" placeholder="目標大学" />
-        </div>
-        <div class="search-divider"></div>
-        <div class="search-field">
-          <span class="search-icon">📅</span>
-          <input type="text" placeholder="希望日時" />
-        </div>
-        <a href="search.html" class="btn-search">チューターを探す</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat"><strong>1,200+</strong><span>在籍チューター</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><strong>98%</strong><span>満足度</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><strong>40+</strong><span>対応国</span></div>
-        <div class="stat-divider"></div>
-        <div class="stat"><strong>¥3,000〜</strong><span>1セッション</span></div>
+    <div style={{
+      padding: '16px 18px', borderTop: '1px solid rgba(232,195,90,0.12)',
+      display: 'flex', alignItems: 'center', gap: 11,
+    }}>
+      <Avatar initial="結" size={36} bg="#2a2a2e" fg={C.goldSoft}/>
+      <div style={{ minWidth: 0, flex: 1 }}>
+        <div style={{ fontSize: 13, color: '#fff', fontWeight: 500, lineHeight: 1.2 }}>{userName}</div>
+        <div style={{ fontSize: 10.5, color: C.goldSoft, letterSpacing: 0.8, marginTop: 3, fontWeight: 500 }}>PREMIUM PLAN</div>
       </div>
     </div>
+  </aside>
+);
 
-    <div class="float-card float-card--1">
-      <img src="https://i.pravatar.cc/48?img=12" alt="tutor" class="float-avatar" />
-      <div>
-        <p class="float-name">James W.</p>
-        <p class="float-uni">Harvard University '26</p>
-        <div class="float-stars">★★★★★ <span>5.0</span></div>
+const Topbar = ({ title, eyebrow, right }) => (
+  <div style={{
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+    padding: '22px var(--pad-section) 18px',
+    borderBottom: `1px solid ${C.line}`,
+    background: C.bg, fontFamily: fontBody,
+    flexShrink: 0,
+  }}>
+    <div>
+      {eyebrow && <div style={{ fontSize: 11, color: C.muted, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 6, fontWeight: 500 }}>{eyebrow}</div>}
+      <h1 style={{ margin: 0, fontFamily: fontDisplay, fontSize: 26, fontWeight: 500, color: C.ink, letterSpacing: 0.3 }}>{title}</h1>
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      {right}
+      <div style={{
+        width: 36, height: 36, borderRadius: 8,
+        border: `1px solid ${C.line}`, background: C.paper,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: C.inkSoft, position: 'relative', cursor: 'pointer',
+      }}>
+        <I.bell size={16}/>
+        <span style={{ position: 'absolute', top: 7, right: 8, width: 6, height: 6, borderRadius: '50%', background: C.red }}/>
       </div>
     </div>
-    <div class="float-card float-card--2">
-      <div class="float-badge-icon">🎉</div>
-      <div>
-        <p class="float-event">Oxford合格！</p>
-        <p class="float-sub2">鈴木 Y. · 3ヶ月間の受講</p>
-      </div>
+  </div>
+);
+
+const Screen = ({ active, children, density = 'regular', onNav }) => (
+  <div style={{
+    width: '100%', height: '100%', display: 'flex',
+    background: C.bg, color: C.ink,
+    fontFamily: fontBody, fontSize: 'var(--font-body)',
+    ...densityVars(density),
+    position: 'relative', overflow: 'hidden',
+  }}>
+    <Sidebar active={active} onNav={onNav}/>
+    <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      {children}
+    </main>
+  </div>
+);
+
+Object.assign(window, { Sidebar, Topbar, Screen, NAV });
+</script>
+
+<!-- ── Dashboard ── -->
+<script type="text/babel">
+const APPS = [
+  { letter: 'L', short: 'LSE',       name: 'London School of Economics',  dept: 'Economics, BSc',         status: 'progress',  deadlineDays: 23, progress: 64 },
+  { letter: 'U', short: 'UCL',       name: 'University College London',   dept: 'Management Science, BSc', status: 'urgent',    deadlineDays: 8,  progress: 38 },
+  { letter: 'I', short: 'Imperial',  name: 'Imperial College London',     dept: 'Business Analytics, BSc', status: 'submitted', deadlineDays: -2, progress: 100 },
+  { letter: 'M', short: 'Melbourne', name: 'University of Melbourne',     dept: 'Commerce, BCom',          status: 'idle',      deadlineDays: 41, progress: 12 },
+];
+
+const STATUS_LABEL = {
+  urgent:    { kind: 'danger',  text: '要対応' },
+  progress:  { kind: 'warn',    text: '進行中' },
+  submitted: { kind: 'success', text: '提出済' },
+  idle:      { kind: 'neutral', text: '未着手' },
+};
+
+const DEADLINES = [
+  { color: C.red,   uni: 'UCL · Management',     when: 'あと 8日',  date: '11/15' },
+  { color: C.amber, uni: 'LSE · Economics',      when: 'あと 23日', date: '11/30' },
+  { color: C.gold,  uni: 'IELTS Academic',       when: 'あと 28日', date: '12/05' },
+  { color: C.teal,  uni: 'Melbourne · Commerce', when: 'あと 41日', date: '12/18' },
+];
+
+const SPONSORED = [
+  { letter: 'W', name: 'University of Warwick',          country: 'UK', pitch: '日本人学生向け奨学金 £ 8,000 を新設',   meta: 'Economics, BSc · 2026年9月入学',    deadline: '2026/01/15 締切', accent: '#3a4a5a' },
+  { letter: 'A', name: 'Australian National University', country: 'AU', pitch: 'Early Application で授業料 20% 免除',  meta: 'Commerce, BCom · 2026年2月入学',    deadline: '2025/12/01 締切', accent: '#5a4a3a' },
+  { letter: 'D', name: 'Durham University',              country: 'UK', pitch: '日本オフィス開設、出願サポートあり',     meta: 'Business & Management · 2026年9月入学', deadline: '2026/01/15 締切', accent: '#3a5a4a' },
+  { letter: 'T', name: 'University of Toronto',          country: 'CA', pitch: 'Rotman 国際奨学金プログラム受付中',    meta: 'Commerce, BCom · 2026年9月入学',    deadline: '2026/01/12 締切', accent: '#4a3a5a' },
+];
+
+const IELTS_SKILLS = [
+  { name: 'Listening', score: 7.5 },
+  { name: 'Reading',   score: 7.0 },
+  { name: 'Writing',   score: 6.5 },
+  { name: 'Speaking',  score: 7.0 },
+];
+
+const StatCard = ({ accent, label, value, hint, trend }) => (
+  <Card accent={accent} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ fontSize: 11.5, color: C.muted, letterSpacing: 1.2, textTransform: 'uppercase', fontWeight: 500 }}>{label}</div>
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+      <div style={{ fontFamily: fontDisplay, fontSize: 34, fontWeight: 500, color: C.ink, lineHeight: 1, letterSpacing: 0.2 }}>{value}</div>
+      {trend && <Tag color={trend.startsWith('+') ? C.teal : C.red}>{trend}</Tag>}
     </div>
-    <div class="float-card float-card--3">
-      <img src="https://i.pravatar.cc/48?img=32" alt="tutor" class="float-avatar" />
-      <div>
-        <p class="float-name">Aisha M.</p>
-        <p class="float-uni">University of Oxford '25</p>
-        <div class="float-stars">★★★★★ <span>4.9</span></div>
-      </div>
-    </div>
-  </section>
+    <div style={{ fontSize: 12, color: C.muted }}>{hint}</div>
+  </Card>
+);
 
-  <!-- ========== UNIVERSITY LOGOS ========== -->
-  <section class="unis-bar">
-    <div class="container">
-      <p class="unis-label">在籍チューターの出身大学</p>
-      <div class="unis-logos">
-        <span class="uni-pill">Harvard University</span>
-        <span class="uni-pill">University of Oxford</span>
-        <span class="uni-pill">University of Cambridge</span>
-        <span class="uni-pill">MIT</span>
-        <span class="uni-pill">Stanford University</span>
-        <span class="uni-pill">NUS</span>
-        <span class="uni-pill">UCL</span>
-        <span class="uni-pill">Yale University</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== HOW IT WORKS ========== -->
-  <section class="how" id="how">
-    <div class="container">
-      <div class="section-label">使い方</div>
-      <h2 class="section-title">3ステップで、<em>初回レッスン</em>まで。</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <div class="step-icon">🔍</div>
-          <h3>チューターを探す</h3>
-          <p>科目・大学・空き時間・料金でフィルタリング。目標校や試験種別でも絞り込めます。</p>
+const Dashboard = () => (
+  <>
+    <Topbar
+      eyebrow="2026年 秋入学 出願シーズン"
+      title="おはようございます、結衣さん"
+      right={<>
+        <div style={{ fontSize: 12.5, color: C.muted, marginRight: 4 }}>
+          直近の締切まで <span style={{ color: C.red, fontWeight: 600 }}>8日</span>
         </div>
-        <div class="step-arrow">→</div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <div class="step-icon">💬</div>
-          <h3>体験セッションを予約</h3>
-          <p>30分の体験レッスンでお試し。コミットなし・いつでもチューター変更可能。</p>
-        </div>
-        <div class="step-arrow">→</div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <div class="step-icon">🚀</div>
-          <h3>合格への道を歩む</h3>
-          <p>エッセイ・試験・面接・出願戦略まで、1対1でトータルサポート。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== TUTOR CARDS ========== -->
-  <section class="tutors-section" id="tutors">
-    <div class="container">
-      <div class="section-label">注目のチューター</div>
-      <div class="tutors-header">
-        <h2 class="section-title">世界トップ大学生の<em>チューター</em>に出会う。</h2>
-        <div class="filter-pills">
-          <button class="pill active">すべて</button>
-          <button class="pill">英語</button>
-          <button class="pill">エッセイ</button>
-          <button class="pill">面接対策</button>
-          <button class="pill">理系科目</button>
-          <button class="pill">SAT / ACT</button>
-        </div>
+        <Btn variant="primary" leftIcon={<I.plus size={14}/>}>大学を追加</Btn>
+      </>}
+    />
+    <div style={{ padding: 'var(--pad-section)', display: 'flex', flexDirection: 'column', gap: 24, flex: 1, overflow: 'auto' }}>
+      {/* Stat row */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--gap-grid)' }}>
+        <StatCard accent={C.gold} label="出願中の大学" value="4"     hint="うち 1件 が要対応" />
+        <StatCard accent={C.teal} label="完了タスク"   value="12/18" hint="今週 +3 件" trend="+18%" />
+        <StatCard accent={C.red}  label="直近の締切"   value="23日後" hint="LSE Economics" />
+        <StatCard accent={C.navy} label="IELTSスコア"  value="7.0"   hint="目標 7.5 まで 0.5" trend="+0.5" />
       </div>
 
-      <div class="tutor-grid">
-        <div class="tutor-card tutor-card--featured">
-          <div class="tutor-card-top">
-            <img src="https://i.pravatar.cc/120?img=11" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge">⭐ 人気チューター</div>
-            <div class="tutor-online"></div>
-          </div>
-          <div class="tutor-card-body">
-            <h3 class="tutor-name">James Wilson</h3>
-            <p class="tutor-uni">🎓 Harvard University · コンピュータサイエンス '26</p>
-            <div class="tutor-tags">
-              <span class="tag">エッセイ</span><span class="tag">SAT数学</span><span class="tag">面接対策</span>
-            </div>
-            <p class="tutor-bio">「15人の生徒をアイビーリーグに送り込んできました。あなたの夢を一緒に叶えましょう。」</p>
-            <div class="tutor-footer">
-              <div class="tutor-rating">★ 5.0 <span class="review-count">(124件)</span></div>
-              <div class="tutor-price">¥8,000 <span>/回</span></div>
-            </div>
-            <a href="booking.html" class="btn-book">体験セッションを予約</a>
-          </div>
+      {/* Main 2-col */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 24 }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <SectionLabel action={<Btn variant="action" size="sm" rightIcon={<I.chevronRight size={14}/>}>すべて表示</Btn>}>出願トラッカー</SectionLabel>
+          <Card style={{ padding: 0, overflow: 'hidden' }}>
+            {APPS.map((a, i) => {
+              const s = STATUS_LABEL[a.status];
+              return (
+                <div key={a.name} style={{
+                  display: 'grid', gridTemplateColumns: '44px 1fr auto auto',
+                  alignItems: 'center', gap: 14, padding: '16px 18px',
+                  borderBottom: i < APPS.length - 1 ? `1px solid ${C.lineSoft}` : 'none',
+                }}>
+                  <UniMark letter={a.letter} size={40}/>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 14, fontWeight: 500, color: C.ink, lineHeight: 1.3 }}>{a.name}</div>
+                    <div style={{ fontSize: 12, color: C.muted, marginTop: 3 }}>{a.dept}</div>
+                  </div>
+                  <StatusPill kind={s.kind}>{s.text}</StatusPill>
+                  <div style={{ textAlign: 'right', minWidth: 80 }}>
+                    <div style={{ fontFamily: fontDisplay, fontSize: 18, fontWeight: 500, color: a.deadlineDays < 0 ? C.muted : (a.deadlineDays <= 14 ? C.red : C.ink), lineHeight: 1 }}>
+                      {a.deadlineDays < 0 ? '提出済' : `${a.deadlineDays}日`}
+                    </div>
+                    {a.deadlineDays >= 0 && <div style={{ fontSize: 10.5, color: C.muted, marginTop: 4, letterSpacing: 0.6 }}>UNTIL DEADLINE</div>}
+                  </div>
+                </div>
+              );
+            })}
+          </Card>
         </div>
 
-        <div class="tutor-card">
-          <div class="tutor-card-top">
-            <img src="https://i.pravatar.cc/120?img=32" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge tutor-badge--oxford">Oxford</div>
-            <div class="tutor-online"></div>
-          </div>
-          <div class="tutor-card-body">
-            <h3 class="tutor-name">Aisha Mohammed</h3>
-            <p class="tutor-uni">🎓 University of Oxford · PPE '25</p>
-            <div class="tutor-tags">
-              <span class="tag">Oxbridge対策</span><span class="tag">Aレベル</span><span class="tag">面接</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <Card>
+            <SectionLabel>近日の締切</SectionLabel>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {DEADLINES.map(d => (
+                <div key={d.uni} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: d.color, flex: 'none' }}/>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 12.5, fontWeight: 500, color: C.ink }}>{d.uni}</div>
+                    <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>{d.date}</div>
+                  </div>
+                  <div style={{ fontSize: 12, color: d.color, fontWeight: 500 }}>{d.when}</div>
+                </div>
+              ))}
             </div>
-            <p class="tutor-bio">「Oxbridge出願は独自の戦略が必要。私が一歩一歩サポートします。」</p>
-            <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.9 <span class="review-count">(98件)</span></div>
-              <div class="tutor-price">¥9,500 <span>/回</span></div>
+          </Card>
+          <Card>
+            <SectionLabel>出願進捗</SectionLabel>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {APPS.map(a => (
+                <div key={a.name}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <UniMark letter={a.letter} size={18}/>
+                      <div style={{ fontSize: 12, color: C.inkSoft, fontWeight: 500 }}>{a.short} · {a.dept.split(',')[0]}</div>
+                    </div>
+                    <div style={{ fontSize: 11.5, color: C.muted, fontFamily: fontDisplay, fontWeight: 500 }}>{a.progress}%</div>
+                  </div>
+                  <ProgressBar value={a.progress} color={a.progress === 100 ? C.teal : (a.progress < 30 ? C.red : C.gold)}/>
+                </div>
+              ))}
             </div>
-            <a href="booking.html" class="btn-book">体験セッションを予約</a>
+          </Card>
+        </div>
+      </div>
+
+      {/* Bottom 2-col */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 24 }}>
+        <div>
+          <SectionLabel action={
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 9.5, color: C.muted, letterSpacing: 1.6, padding: '2px 6px', border: `1px solid ${C.line}`, borderRadius: 3, fontWeight: 600 }}>PR</span>
+              <Btn variant="action" size="sm" rightIcon={<I.chevronRight size={14}/>}>もっと見る</Btn>
+            </div>
+          }>おすすめの大学</SectionLabel>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+            {SPONSORED.map(u => (
+              <Card key={u.name} hoverable style={{ display: 'flex', flexDirection: 'column', gap: 12, position: 'relative', overflow: 'hidden' }}>
+                <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                  <UniMark letter={u.letter} size={42} bg={u.accent} fg={C.goldSoft}/>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 500, color: C.ink, lineHeight: 1.3 }}>{u.name}</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 5 }}>
+                      <Flag code={u.country}/>
+                      <span style={{ fontSize: 11, color: C.muted }}>{u.meta}</span>
+                    </div>
+                  </div>
+                </div>
+                <div style={{ fontFamily: fontDisplay, fontSize: 15, fontWeight: 500, color: C.inkSoft, lineHeight: 1.4, letterSpacing: 0.2, paddingTop: 10, borderTop: `1px solid ${C.lineSoft}` }}>"{u.pitch}"</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                  <div style={{ fontSize: 11.5, color: C.gold, fontWeight: 500 }}>{u.deadline}</div>
+                  <Btn variant="ghost" size="sm" rightIcon={<I.arrowRight size={11}/>}>詳細を見る</Btn>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
-
-        <div class="tutor-card">
-          <div class="tutor-card-top">
-            <img src="https://i.pravatar.cc/120?img=5" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge tutor-badge--mit">MIT</div>
-          </div>
-          <div class="tutor-card-body">
-            <h3 class="tutor-name">中村 賢二</h3>
-            <p class="tutor-uni">🎓 MIT · 電気工学 '26</p>
-            <div class="tutor-tags">
-              <span class="tag">SAT数学</span><span class="tag">物理</span><span class="tag">理系エッセイ</span>
+        <div>
+          <SectionLabel action={<Tag color={C.teal}>目標 7.5</Tag>}>IELTSスコア</SectionLabel>
+          <Card>
+            <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 18 }}>
+              <div>
+                <div style={{ fontFamily: fontDisplay, fontSize: 56, fontWeight: 500, color: C.ink, lineHeight: 1, letterSpacing: 0.5 }}>7.0</div>
+                <div style={{ fontSize: 11, color: C.muted, marginTop: 4, letterSpacing: 1, textTransform: 'uppercase' }}>OVERALL · 10月模試</div>
+              </div>
+              <Tag color={C.teal}>↑ +0.5</Tag>
             </div>
-            <p class="tutor-bio">「日本の高校からMITへ。その道のりで得た全てをシェアします。」</p>
-            <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.8 <span class="review-count">(76件)</span></div>
-              <div class="tutor-price">¥7,500 <span>/回</span></div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+              {IELTS_SKILLS.map(s => (
+                <div key={s.name}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
+                    <div style={{ fontSize: 12, color: C.inkSoft }}>{s.name}</div>
+                    <div style={{ fontSize: 12, color: C.ink, fontFamily: fontDisplay, fontWeight: 500 }}>{s.score.toFixed(1)}</div>
+                  </div>
+                  <ProgressBar value={(s.score / 9) * 100} color={C.gold}/>
+                </div>
+              ))}
             </div>
-            <a href="booking.html" class="btn-book">体験セッションを予約</a>
-          </div>
-        </div>
-
-        <div class="tutor-card">
-          <div class="tutor-card-top">
-            <img src="https://i.pravatar.cc/120?img=47" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge tutor-badge--stanford">Stanford</div>
-          </div>
-          <div class="tutor-card-body">
-            <h3 class="tutor-name">Sofia Chen</h3>
-            <p class="tutor-uni">🎓 Stanford University · 経済学 '25</p>
-            <div class="tutor-tags">
-              <span class="tag">Common App</span><span class="tag">課外活動</span><span class="tag">ACT</span>
-            </div>
-            <p class="tutor-bio">「あなたのストーリーが合否を決める。一緒に唯一無二の出願書類を作りましょう。」</p>
-            <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.9 <span class="review-count">(112件)</span></div>
-              <div class="tutor-price">¥10,000 <span>/回</span></div>
-            </div>
-            <a href="booking.html" class="btn-book">体験セッションを予約</a>
-          </div>
-        </div>
-
-        <div class="tutor-card">
-          <div class="tutor-card-top">
-            <img src="https://i.pravatar.cc/120?img=20" alt="tutor" class="tutor-avatar" />
-            <div class="tutor-badge tutor-badge--nus">NUS</div>
-          </div>
-          <div class="tutor-card-body">
-            <h3 class="tutor-name">Ravi Kumar</h3>
-            <p class="tutor-uni">🎓 NUS · 医学部 '26</p>
-            <div class="tutor-tags">
-              <span class="tag">医学部対策</span><span class="tag">生物</span><span class="tag">IELTS</span>
-            </div>
-            <p class="tutor-bio">「アジアトップの医学部への道。私が全部教えます。」</p>
-            <div class="tutor-footer">
-              <div class="tutor-rating">★ 4.7 <span class="review-count">(58件)</span></div>
-              <div class="tutor-price">¥6,500 <span>/回</span></div>
-            </div>
-            <a href="booking.html" class="btn-book">体験セッションを予約</a>
-          </div>
-        </div>
-
-        <div class="tutor-card tutor-card--cta">
-          <div class="tutor-cta-inner">
-            <div class="tutor-cta-icon">🌍</div>
-            <h3>1,200人以上のチューターが<br />30以上のトップ大学から参加中</h3>
-            <p>目標・スケジュール・予算に合わせてぴったりの一人を見つけよう。</p>
-            <a href="search.html" class="btn-primary">全チューターを見る →</a>
-          </div>
+          </Card>
         </div>
       </div>
     </div>
-  </section>
+  </>
+);
 
-  <!-- ========== BENTO FEATURES ========== -->
-  <section class="features">
-    <div class="container">
-      <div class="section-label">選ばれる理由</div>
-      <h2 class="section-title">夢の大学合格に必要な<br /><em>すべてが揃っている。</em></h2>
-      <div class="bento-grid">
-        <div class="bento bento--wide bento--dark">
-          <div class="bento-text">
-            <h3>「合格した当事者」から<br />直接学べる。</h3>
-            <p>私たちのチューターは単にトップ大学に在籍しているだけでなく、実際に合格を勝ち取った本人。どのエッセイが効いたか、面接で何を聞かれたか——内側の情報を持っています。</p>
-          </div>
-          <div class="bento-visual bento-visual--insiders">
-            <div class="avatar-stack">
-              <img src="https://i.pravatar.cc/60?img=11" alt="" />
-              <img src="https://i.pravatar.cc/60?img=32" alt="" />
-              <img src="https://i.pravatar.cc/60?img=5" alt="" />
-              <img src="https://i.pravatar.cc/60?img=47" alt="" />
-              <img src="https://i.pravatar.cc/60?img=20" alt="" />
-              <span class="avatar-more">+1,195</span>
+window.Dashboard = Dashboard;
+</script>
+
+<!-- ── Universities ── -->
+<script type="text/babel">
+const UNIS = [
+  { letter: 'L', name: 'London School of Economics',  country: 'UK', rank: 50, ielts: '7.0', tuition: '£28K',  accept: '8.7%',  tags: ['経済学', 'ビジネス', '英国'], saved: true },
+  { letter: 'U', name: 'University College London',   country: 'UK', rank: 9,  ielts: '6.5', tuition: '£32K',  accept: '11.3%', tags: ['経営', 'データ', '英国'],    saved: true },
+  { letter: 'I', name: 'Imperial College London',     country: 'UK', rank: 2,  ielts: '7.0', tuition: '£37K',  accept: '14.3%', tags: ['理工', 'ビジネス'],         saved: false },
+  { letter: 'O', name: 'University of Oxford',        country: 'UK', rank: 4,  ielts: '7.5', tuition: '£39K',  accept: '17.5%', tags: ['PPE', '人文'],             saved: false },
+  { letter: 'C', name: 'University of Cambridge',     country: 'UK', rank: 5,  ielts: '7.5', tuition: '£35K',  accept: '21.0%', tags: ['経済', '数学'],            saved: false },
+  { letter: 'M', name: 'University of Melbourne',     country: 'AU', rank: 13, ielts: '6.5', tuition: 'A$47K', accept: '70%',   tags: ['Commerce', '商学'],        saved: true },
+  { letter: 'S', name: 'University of Sydney',        country: 'AU', rank: 18, ielts: '6.5', tuition: 'A$50K', accept: '30%',   tags: ['経営', '会計'],            saved: false },
+  { letter: 'N', name: 'NYU Stern School of Business',country: 'US', rank: 28, ielts: '7.5', tuition: '$62K',  accept: '13.0%', tags: ['Finance', '金融'],         saved: false },
+  { letter: 'B', name: 'UC Berkeley · Haas',          country: 'US', rank: 11, ielts: '7.0', tuition: '$48K',  accept: '11.0%', tags: ['Business', '起業'],        saved: true },
+];
+
+const FilterGroup = ({ label, children }) => (
+  <div>
+    <div style={{ fontSize: 11, color: C.muted, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 10, fontWeight: 500 }}>{label}</div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>{children}</div>
+  </div>
+);
+
+const FilterCheck = ({ label, active, onClick }) => (
+  <label onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: 9, cursor: 'pointer', fontSize: 13, color: C.inkSoft, padding: '3px 0' }}>
+    <span style={{ width: 14, height: 14, borderRadius: 3, border: `1.4px solid ${active ? C.ink : C.line}`, background: active ? C.ink : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flex: 'none' }}>
+      {active && <I.check size={10} stroke={2.4}/>}
+    </span>
+    {label}
+  </label>
+);
+
+const RangeFake = ({ leftLabel, rightLabel, value }) => (
+  <div>
+    <div style={{ position: 'relative', height: 4, background: 'rgba(14,14,15,0.08)', borderRadius: 999 }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, height: '100%', width: `${value}%`, background: C.ink, borderRadius: 999 }}/>
+      <div style={{ position: 'absolute', left: `${value}%`, top: '50%', width: 14, height: 14, borderRadius: '50%', background: '#fff', border: `1.5px solid ${C.ink}`, transform: 'translate(-50%, -50%)' }}/>
+    </div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 10.5, color: C.muted, letterSpacing: 0.5 }}>
+      <span>{leftLabel}</span><span>{rightLabel}</span>
+    </div>
+  </div>
+);
+
+const StatMini = ({ label, value }) => (
+  <div style={{ textAlign: 'center' }}>
+    <div style={{ fontSize: 10, color: C.muted, letterSpacing: 1, fontWeight: 500 }}>{label}</div>
+    <div style={{ fontFamily: fontDisplay, fontSize: 17, color: C.ink, fontWeight: 500, marginTop: 2 }}>{value}</div>
+  </div>
+);
+
+const Universities = () => {
+  const [chips, setChips] = React.useState(new Set(['UK']));
+  const [saved, setSaved] = React.useState(new Set(UNIS.filter(u => u.saved).map(u => u.name)));
+  const toggleChip = (k) => { const next = new Set(chips); next.has(k) ? next.delete(k) : next.add(k); setChips(next); };
+  const toggleSaved = (n) => { const next = new Set(saved); next.has(n) ? next.delete(n) : next.add(n); setSaved(next); };
+
+  return (
+    <>
+      <Topbar
+        eyebrow="DISCOVER · 7,820 institutions"
+        title="大学を探す"
+        right={<Btn variant="ghost" leftIcon={<I.bookmark size={14}/>}>保存済み ({saved.size})</Btn>}
+      />
+      <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+        <aside style={{ padding: '24px 22px', borderRight: `1px solid ${C.line}`, display: 'flex', flexDirection: 'column', gap: 22, background: C.bg, overflow: 'auto' }}>
+          <FilterGroup label="国・地域">
+            {['UK', 'US', 'AU', 'CA', 'MY', 'SG'].map(c => <FilterCheck key={c} label={c} active={chips.has(c)} onClick={() => toggleChip(c)}/>)}
+          </FilterGroup>
+          <FilterGroup label="QSランキング">
+            <RangeFake leftLabel="1" rightLabel="100" value={28}/>
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 6 }}>1 〜 28位</div>
+          </FilterGroup>
+          <FilterGroup label="IELTS要件">
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {['6.0', '6.5', '7.0', '7.5'].map(s => <Chip key={s} active={s === '7.0'}>{s}+</Chip>)}
             </div>
-            <p class="insider-label">認定済みトップ大学在籍チューター</p>
+          </FilterGroup>
+          <FilterGroup label="学費">
+            <RangeFake leftLabel="¥1M" rightLabel="¥10M" value={62}/>
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 6 }}>¥1M 〜 ¥6.2M / 年</div>
+          </FilterGroup>
+          <FilterGroup label="専攻カテゴリ">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {['経済・経営', '理工', '人文・社会', '医療・健康', '芸術・デザイン'].map(c =>
+                <FilterCheck key={c} label={c} active={c === '経済・経営'} onClick={() => {}}/>
+              )}
+            </div>
+          </FilterGroup>
+        </aside>
+        <div style={{ padding: 'var(--pad-section)', overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, padding: '11px 14px', background: C.paper, border: `1px solid ${C.line}`, borderRadius: 10 }}>
+              <I.search size={16} style={{ color: C.muted }}/>
+              <input placeholder="大学名 · 専攻 · キーワード" style={{ border: 'none', outline: 'none', background: 'transparent', flex: 1, fontFamily: fontBody, fontSize: 13.5, color: C.ink }}/>
+              <Tag color={C.muted}>⌘K</Tag>
+            </div>
+            <Btn variant="ghost" leftIcon={<I.filter size={14}/>}>並び替え</Btn>
           </div>
-        </div>
-
-        <div class="bento bento--accent">
-          <span class="bento-icon">🗓️</span>
-          <h3>柔軟なスケジュール</h3>
-          <p>タイムゾーンを問わず予約可能。週7日、世界中のチューターがあなたを待っています。</p>
-        </div>
-
-        <div class="bento">
-          <span class="bento-icon">📝</span>
-          <h3>エッセイ・出願書類レビュー</h3>
-          <p>Common App・パーソナルステートメント・補足エッセイまで、一文一文フィードバック。</p>
-        </div>
-
-        <div class="bento">
-          <span class="bento-icon">🎤</span>
-          <h3>面接コーチング</h3>
-          <p>実際にOxbridge・アイビーリーグの面接を経験したチューターと模擬面接を繰り返す。</p>
-        </div>
-
-        <div class="bento bento--wide">
-          <div class="bento-text">
-            <h3>進捗をまるごと<br />一画面で管理。</h3>
-            <p>パーソナライズされたダッシュボードで、マイルストーン・締切・チューターのフィードバックを一元管理。</p>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span style={{ fontSize: 11, color: C.muted, letterSpacing: 1, textTransform: 'uppercase', fontWeight: 500 }}>FILTERS</span>
+            <Chip active>国: UK</Chip>
+            <Chip active>IELTS 7.0+</Chip>
+            <Chip>専攻: 経済・経営</Chip>
+            <Chip>QS ≤ 28</Chip>
+            <span style={{ flex: 1 }}/>
+            <span style={{ fontSize: 12, color: C.muted }}><span style={{ color: C.ink, fontWeight: 500 }}>{UNIS.length}</span> 件の結果</span>
           </div>
-          <div class="bento-visual bento-visual--progress">
-            <div class="progress-bar-demo">
-              <div class="pb-label"><span>Common Appエッセイ</span><span>92%</span></div>
-              <div class="pb-track"><div class="pb-fill" style="width:92%"></div></div>
-              <div class="pb-label"><span>SAT数学</span><span>78%</span></div>
-              <div class="pb-track"><div class="pb-fill" style="width:78%"></div></div>
-              <div class="pb-label"><span>面接対策</span><span>55%</span></div>
-              <div class="pb-track"><div class="pb-fill" style="width:55%"></div></div>
-              <div class="pb-label"><span>課外活動整理</span><span>40%</span></div>
-              <div class="pb-track"><div class="pb-fill" style="width:40%"></div></div>
+          {/* Sponsored */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: '14px 16px', background: 'rgba(184,149,42,0.04)', border: `1px solid rgba(184,149,42,0.20)`, borderRadius: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 9.5, color: C.gold, letterSpacing: 1.6, padding: '2px 6px', border: `1px solid rgba(184,149,42,0.4)`, borderRadius: 3, fontWeight: 600 }}>PR</span>
+              <span style={{ fontFamily: fontDisplay, fontSize: 15, fontWeight: 500, color: C.ink, letterSpacing: 0.2 }}>おすすめの大学・出願受付中</span>
+              <span style={{ fontSize: 11, color: C.muted }}>· 各大学公式パートナーからの掲載</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+              {[
+                { letter: 'W', name: 'University of Warwick',       country: 'UK', pitch: '日本人奨学金 £ 8,000 新設',      deadline: '01/15' },
+                { letter: 'A', name: 'Australian National Univ.',   country: 'AU', pitch: 'Early App. で授業料 20% 免除',    deadline: '12/01' },
+                { letter: 'D', name: 'Durham University',           country: 'UK', pitch: '日本オフィス·出願サポートあり',   deadline: '01/15' },
+              ].map(s => (
+                <div key={s.name} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', background: C.paper, border: `1px solid ${C.line}`, borderRadius: 8, cursor: 'pointer' }}>
+                  <UniMark letter={s.letter} size={36}/>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                      <div style={{ fontSize: 12.5, fontWeight: 500, color: C.ink }}>{s.name}</div>
+                      <Flag code={s.country}/>
+                    </div>
+                    <div style={{ fontSize: 11, color: C.gold, marginTop: 3, fontWeight: 500 }}>{s.pitch}</div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 9.5, color: C.muted, letterSpacing: 0.8, fontWeight: 500 }}>DEADLINE</div>
+                    <div style={{ fontFamily: fontDisplay, fontSize: 14, fontWeight: 500, color: C.ink }}>{s.deadline}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-
-        <div class="bento bento--dark">
-          <span class="bento-icon">💰</span>
-          <h3>留学エージェントの<br />1/10以下の費用</h3>
-          <p>中間業者なし。チューターに直接支払い。¥3,000/回から始められます。</p>
-        </div>
-
-        <div class="bento bento--accent2">
-          <span class="bento-icon">🌐</span>
-          <h3>完全オンライン</h3>
-          <p>ブラウザさえあればどこからでも受講可能。国境のない学習環境。</p>
+          {/* Grid */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--gap-grid)' }}>
+            {UNIS.map(u => (
+              <Card key={u.name} hoverable style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                    <UniMark letter={u.letter} size={46}/>
+                    <div>
+                      <div style={{ fontSize: 14, fontWeight: 500, color: C.ink, lineHeight: 1.3 }}>{u.name}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
+                        <Flag code={u.country}/>
+                        <Tag color={C.gold}>QS #{u.rank}</Tag>
+                      </div>
+                    </div>
+                  </div>
+                  <div onClick={() => toggleSaved(u.name)} style={{ cursor: 'pointer', color: saved.has(u.name) ? C.gold : C.muted }}>
+                    {saved.has(u.name) ? <I.bookmarkFill size={18}/> : <I.bookmark size={18}/>}
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: `1px solid ${C.lineSoft}`, borderBottom: `1px solid ${C.lineSoft}`, padding: '12px 0' }}>
+                  <StatMini label="IELTS" value={u.ielts}/>
+                  <StatMini label="TUITION" value={u.tuition}/>
+                  <StatMini label="ACCEPT" value={u.accept}/>
+                </div>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  {u.tags.map(t => <Tag key={t} color={C.muted}>#{t}</Tag>)}
+                </div>
+                <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
+                  <Btn variant="ghost" size="sm" style={{ flex: 1, justifyContent: 'center' }}>詳細を見る</Btn>
+                  <Btn variant="primary" size="sm" style={{ flex: 1, justifyContent: 'center' }} leftIcon={<I.plus size={12}/>}>追加</Btn>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </>
+  );
+};
 
-  <!-- ========== TESTIMONIALS ========== -->
-  <section class="testimonials">
-    <div class="container">
-      <div class="section-label">合格体験談</div>
-      <h2 class="section-title">夢を<em>掴んだ</em>生徒たち。</h2>
-      <div class="testimonial-grid">
-        <div class="testimonial">
-          <div class="testimonial-top">
-            <img src="https://i.pravatar.cc/56?img=44" alt="" class="t-avatar" />
+window.Universities = Universities;
+</script>
+
+<!-- ── Applications ── -->
+<script type="text/babel">
+const KANBAN_COLS = [
+  { id: 'research',  label: 'リサーチ中',  accent: C.muted },
+  { id: 'prepare',   label: '出願準備中',  accent: C.gold },
+  { id: 'drafting',  label: '書類作成中',  accent: C.amber },
+  { id: 'submitted', label: '提出済み',    accent: C.teal },
+  { id: 'waiting',   label: '結果待ち',    accent: C.navy },
+];
+
+const KANBAN_CARDS = {
+  research:  [
+    { uni: 'NYU Stern',    dept: 'Finance, BS',    deadline: '2026/01/05', days: 64, prog: '1/7', tutor: null },
+    { uni: 'Berkeley Haas',dept: 'Business, BS',   deadline: '2026/01/15', days: 74, prog: '0/7', tutor: null },
+  ],
+  prepare:   [
+    { uni: 'Melbourne', dept: 'Commerce, BCom', deadline: '2025/12/18', days: 41, prog: '2/7', tutor: '愛' },
+    { uni: 'Sydney',    dept: 'Commerce, BCom', deadline: '2026/01/10', days: 67, prog: '1/7', tutor: '愛' },
+  ],
+  drafting:  [
+    { uni: 'LSE', dept: 'Economics, BSc',  deadline: '2025/11/30', days: 23, prog: '4/7', tutor: '健', highlight: true },
+    { uni: 'UCL', dept: 'Management, BSc', deadline: '2025/11/15', days: 8,  prog: '5/7', tutor: '健', urgent: true },
+  ],
+  submitted: [
+    { uni: 'Imperial', dept: 'Bus Analytics', deadline: '2025/11/01', days: -2, prog: '7/7', tutor: '健' },
+  ],
+  waiting:   [
+    { uni: 'Cambridge', dept: 'Economics', deadline: '2025/10/15', days: -19, prog: '7/7', tutor: '愛' },
+  ],
+};
+
+const CHECKLIST = [
+  { name: 'Personal Statement',    status: 'progress', sub: 'Draft v3',      due: '11/22', noteCount: 4 },
+  { name: 'Recommendation Letter A', status: 'done',  sub: 'Prof. Tanaka',  due: '完了',  noteCount: 0 },
+  { name: 'Recommendation Letter B', status: 'progress',sub: 'Requested',   due: '11/25', noteCount: 1 },
+  { name: 'Transcripts',           status: 'done',    sub: '高校発行済',    due: '完了',  noteCount: 0 },
+  { name: 'IELTS Score Report',    status: 'progress', sub: '再受験予定',   due: '12/05', noteCount: 2 },
+  { name: 'Application Form',      status: 'idle',    sub: 'UCAS',         due: '11/30', noteCount: 0 },
+  { name: 'Portfolio (optional)',  status: 'idle',    sub: '—',            due: '—',     noteCount: 0 },
+];
+
+const MiniMeta = ({ label, value, color = C.ink }) => (
+  <div>
+    <div style={{ fontSize: 10, color: C.muted, letterSpacing: 1, fontWeight: 500, marginBottom: 4 }}>{label}</div>
+    <div style={{ fontFamily: fontDisplay, fontSize: 15, fontWeight: 500, color }}>{value}</div>
+  </div>
+);
+
+const ChecklistRow = ({ item }) => {
+  const map = {
+    done:     { icon: <I.check size={11} stroke={2.5}/>, bg: C.teal,     fg: '#fff',    text: '完了' },
+    progress: { icon: <I.dot size={10}/>,               bg: C.amberTint, fg: C.amber,  text: '進行中' },
+    idle:     { icon: null,                              bg: 'transparent', fg: C.muted, text: '未着手' },
+  };
+  const s = map[item.status];
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 12px', background: C.bg, borderRadius: 8, border: `1px solid ${C.lineSoft}` }}>
+      <span style={{ width: 20, height: 20, borderRadius: '50%', background: s.bg, color: s.fg, border: item.status === 'idle' ? `1.5px solid ${C.line}` : 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>{s.icon}</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 12.5, fontWeight: 500, color: C.ink }}>{item.name}</div>
+        <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>{item.sub}{item.noteCount > 0 && ` · ${item.noteCount} notes`}</div>
+      </div>
+      <div style={{ fontSize: 11, color: item.status === 'done' ? C.teal : C.muted, fontFamily: fontDisplay, fontWeight: 500 }}>{item.due}</div>
+    </div>
+  );
+};
+
+const ApplicationDetail = ({ card, onClose }) => {
+  const checkDone = CHECKLIST.filter(c => c.status === 'done').length;
+  const checkProgress = CHECKLIST.filter(c => c.status === 'progress').length;
+  return (
+    <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: 420, background: C.paper, borderLeft: `1px solid ${C.line}`, boxShadow: '-12px 0 28px rgba(14,14,15,0.06)', display: 'flex', flexDirection: 'column', overflow: 'hidden', animation: 'slideInRight 220ms ease-out' }}>
+      <style>{`@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }`}</style>
+      <div style={{ padding: '18px 22px 14px', borderBottom: `1px solid ${C.line}` }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <UniMark letter={card.uni[0]} size={44}/>
             <div>
-              <p class="t-name">鈴木 ゆき</p>
-              <p class="t-school">→ University of Oxford, PPE</p>
+              <div style={{ fontSize: 11, color: C.muted, letterSpacing: 1, textTransform: 'uppercase', fontWeight: 500 }}>UNDERGRADUATE · 2026 ENTRY</div>
+              <div style={{ fontFamily: fontDisplay, fontSize: 20, fontWeight: 500, color: C.ink, marginTop: 4 }}>{card.uni}</div>
+              <div style={{ fontSize: 12.5, color: C.muted, marginTop: 2 }}>{card.dept}</div>
             </div>
-            <div class="t-stars">★★★★★</div>
           </div>
-          <p class="t-quote">「Aishaのサポートで3回のセッションでパーソナルステートメントを全面改稿。彼女がいなければ合格できなかったと思います。」</p>
-          <div class="t-tag">エッセイ · 面接対策</div>
+          <button onClick={onClose} style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: C.muted, padding: 4 }}><I.close size={16}/></button>
         </div>
-
-        <div class="testimonial testimonial--featured">
-          <div class="testimonial-top">
-            <img src="https://i.pravatar.cc/56?img=60" alt="" class="t-avatar" />
-            <div>
-              <p class="t-name">朴 ハナ</p>
-              <p class="t-school">→ Harvard University, Economics</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 16 }}>
+          <MiniMeta label="締切" value={card.deadline} color={card.days <= 14 && card.days >= 0 ? C.red : C.ink}/>
+          <MiniMeta label="残り" value={card.days < 0 ? '提出済' : `${card.days}日`}/>
+          <MiniMeta label="進捗" value={card.prog}/>
+        </div>
+      </div>
+      <div style={{ flex: 1, overflow: 'auto', padding: '18px 22px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+          <div style={{ fontFamily: fontDisplay, fontSize: 17, fontWeight: 500 }}>提出書類チェックリスト</div>
+          <div style={{ fontSize: 11, color: C.muted }}>{checkDone}完了 · {checkProgress}進行中</div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {CHECKLIST.map(item => <ChecklistRow key={item.name} item={item}/>)}
+        </div>
+        <div style={{ marginTop: 24, paddingTop: 18, borderTop: `1px solid ${C.lineSoft}` }}>
+          <div style={{ fontFamily: fontDisplay, fontSize: 15, fontWeight: 500, marginBottom: 10 }}>担当チューター</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', background: C.bg, borderRadius: 8 }}>
+            <Avatar initial="健" size={36} bg="#2a3a5a"/>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 13, fontWeight: 500 }}>Kenji T.</div>
+              <div style={{ fontSize: 11.5, color: C.muted }}>LSE · Economics 3年</div>
             </div>
-            <div class="t-stars">★★★★★</div>
+            <Btn variant="ghost" size="sm">予約</Btn>
           </div>
-          <p class="t-quote">「Jamesは私が今まで試したどのエージェントよりも具体的で、費用は10分の1以下。Harvardが求めるものを完全に理解していました。」</p>
-          <div class="t-tag">Common App · 課外活動</div>
         </div>
+      </div>
+      <div style={{ padding: '14px 22px', borderTop: `1px solid ${C.line}`, display: 'flex', gap: 8 }}>
+        <Btn variant="ghost" style={{ flex: 1, justifyContent: 'center' }}>ノートを書く</Btn>
+        <Btn variant="primary" style={{ flex: 1, justifyContent: 'center' }}>次のステップ</Btn>
+      </div>
+    </div>
+  );
+};
 
-        <div class="testimonial">
-          <div class="testimonial-top">
-            <img src="https://i.pravatar.cc/56?img=25" alt="" class="t-avatar" />
-            <div>
-              <p class="t-name">田中 蓮</p>
-              <p class="t-school">→ MIT, Computer Science</p>
+const KanbanCard = ({ card, active, onClick }) => {
+  const c = card;
+  return (
+    <div onClick={onClick} style={{ background: C.paper, border: `1px solid ${active ? C.ink : C.line}`, borderRadius: 8, padding: 12, cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: active ? '0 2px 12px rgba(14,14,15,0.08)' : 'none', transition: 'all 140ms' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontSize: 13, fontWeight: 500, color: C.ink, lineHeight: 1.3 }}>{c.uni}</div>
+          <div style={{ fontSize: 11, color: C.muted, marginTop: 2 }}>{c.dept}</div>
+        </div>
+        {c.urgent && <StatusPill kind="danger">緊急</StatusPill>}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 11, color: c.days <= 30 && c.days >= 0 ? C.red : C.muted }}>
+          <I.clock size={11}/>
+          {c.days < 0 ? c.deadline : `${c.deadline.slice(5).replace('/', '/')} · ${c.days}日`}
+        </div>
+        {c.tutor && <Avatar initial={c.tutor} size={20} bg="#2a3a5a" fg="#fff" style={{ fontSize: 10 }}/>}
+      </div>
+      <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10.5, color: C.muted, marginBottom: 4 }}>
+          <span>チェックリスト</span><span>{c.prog} 完了</span>
+        </div>
+        <ProgressBar value={parseInt(c.prog) / parseInt(c.prog.split('/')[1]) * 100} color={c.days < 0 ? C.teal : C.gold} h={4}/>
+      </div>
+    </div>
+  );
+};
+
+const Applications = () => {
+  const [open, setOpen] = React.useState(KANBAN_CARDS.drafting[0]);
+  return (
+    <>
+      <Topbar
+        eyebrow="9 universities · 4 active"
+        title="出願管理"
+        right={<>
+          <Btn variant="ghost" size="md" leftIcon={<I.grid size={14}/>}>カンバン</Btn>
+          <Btn variant="primary" leftIcon={<I.plus size={14}/>}>大学を追加</Btn>
+        </>}
+      />
+      <div style={{ position: 'relative', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+        <div style={{ padding: 'var(--pad-section)', overflow: 'auto', height: '100%' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(220px, 1fr))', gap: 14, minHeight: '100%' }}>
+            {KANBAN_COLS.map(col => {
+              const cards = KANBAN_CARDS[col.id] || [];
+              return (
+                <div key={col.id} style={{ background: 'rgba(14,14,15,0.025)', borderRadius: 10, padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 4px 8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span style={{ width: 8, height: 8, borderRadius: 2, background: col.accent }}/>
+                      <span style={{ fontSize: 12.5, fontWeight: 600, color: C.ink, letterSpacing: 0.3 }}>{col.label}</span>
+                      <span style={{ fontSize: 11, color: C.muted }}>{cards.length}</span>
+                    </div>
+                    <I.more size={14} style={{ color: C.muted }}/>
+                  </div>
+                  {cards.map(c => <KanbanCard key={c.uni} card={c} active={open?.uni === c.uni} onClick={() => setOpen(c)}/>)}
+                  <button style={{ border: `1px dashed ${C.line}`, background: 'transparent', color: C.muted, padding: '10px', borderRadius: 8, fontSize: 12, fontFamily: fontBody, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                    <I.plus size={12}/> 大学を追加
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        {open && <ApplicationDetail card={open} onClose={() => setOpen(null)}/>}
+      </div>
+    </>
+  );
+};
+
+window.Applications = Applications;
+</script>
+
+<!-- ── Tutors ── -->
+<script type="text/babel">
+const TUTOR_LIST = [
+  { initial: '健', name: 'Kenji Tanaka', uni: 'LSE Economics',       year: '3年在学中', tags: ['IELTS', 'Essay'],      rating: 4.9, reviews: 87,  price: 6500, slot: '本日 19:00〜',    bg: '#2a3a5a', highlight: true },
+  { initial: '愛', name: 'Ai Sato',      uni: 'Oxford PPE',          year: '2年在学中', tags: ['Interview', 'Essay'],  rating: 4.8, reviews: 64,  price: 7800, slot: '明日 10:00〜',    bg: '#5a3a3a' },
+  { initial: '直', name: 'Naoto Kimura', uni: 'UCL Economics',       year: '4年在学中', tags: ['Essay', 'Subject'],    rating: 4.9, reviews: 112, price: 5200, slot: '本日 21:00〜',    bg: '#3a5a3a' },
+  { initial: '美', name: 'Miyu Hayashi', uni: 'Imperial Mathematics', year: '3年在学中', tags: ['Subject', 'Math'],    rating: 5.0, reviews: 45,  price: 4500, slot: '11/06 14:00〜',  bg: '#4a3a5a' },
+  { initial: '翔', name: 'Sho Yamamoto', uni: 'Cambridge Economics', year: '院1年',     tags: ['IELTS', 'Subject'],   rating: 4.7, reviews: 38,  price: 8000, slot: '11/05 20:00〜',  bg: '#3a4a4a' },
+  { initial: '彩', name: 'Aya Inoue',    uni: 'NYU Stern',           year: '4年在学中', tags: ['Interview', 'Essay'], rating: 4.8, reviews: 71,  price: 7200, slot: '11/07 09:00〜',  bg: '#5a4a3a' },
+];
+
+const REVIEWS = [
+  { who: 'M.K. · LSE合格',    text: '志望理由書のロジック構築を徹底的に指導してくれました。書類選考通過率が劇的に上がりました。', rating: 5 },
+  { who: 'T.Y. · UCL合格',    text: '経済学の専門知識が深く、Personal Statementで使える Economic concepts を体系的に教えてもらえた。', rating: 5 },
+  { who: 'S.A. · 出願準備中', text: 'レスポンスが早く、深夜のラフドラフトにも翌朝にはフィードバック。安心感がすごい。', rating: 4 },
+];
+
+const CalendarWidget = () => {
+  const days  = ['月', '火', '水', '木', '金', '土', '日'];
+  const nums  = [4, 5, 6, 7, 8, 9, 10];
+  const slots = ['09:00', '11:00', '14:00', '19:00', '21:00'];
+  const avail = { '5-19:00': 'selected', '5-21:00': true, '6-14:00': true, '7-09:00': true, '7-11:00': true, '8-19:00': true, '9-14:00': true };
+  return (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, marginBottom: 8 }}>
+        {days.map((d, i) => (
+          <div key={d} style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 10, color: C.muted, fontWeight: 500 }}>{d}</div>
+            <div style={{ fontFamily: fontDisplay, fontSize: 14, color: nums[i] === 5 ? C.gold : C.ink, fontWeight: 500, marginTop: 2 }}>{nums[i]}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+        {slots.map(s => {
+          const matches = nums.map(n => ({ n, k: `${n}-${s}` }));
+          return (
+            <div key={s} style={{ display: 'grid', gridTemplateColumns: '40px repeat(7, 1fr)', gap: 4, alignItems: 'center' }}>
+              <div style={{ fontSize: 10.5, color: C.muted, fontFamily: fontDisplay }}>{s}</div>
+              {matches.map(m => {
+                const status = avail[m.k];
+                return <div key={m.k} style={{ height: 22, borderRadius: 3, background: status === 'selected' ? C.ink : status ? C.tealTint : 'rgba(14,14,15,0.04)', border: status === 'selected' ? `1px solid ${C.ink}` : 'none', cursor: status ? 'pointer' : 'default' }}/>;
+              })}
             </div>
-            <div class="t-stars">★★★★★</div>
+          );
+        })}
+      </div>
+      <div style={{ display: 'flex', gap: 14, marginTop: 12, fontSize: 10, color: C.muted }}>
+        {[{ color: C.tealTint, label: '空き' }, { color: C.ink, label: '選択中' }, { color: 'rgba(14,14,15,0.04)', label: '不可' }].map(({ color, label }) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+            <span style={{ width: 10, height: 10, background: color, borderRadius: 2 }}/>{label}
           </div>
-          <p class="t-quote">「賢二さんのSAT数学セッションは的確すぎて驚きました。MITが重視するポイントを完璧に把握していた。」</p>
-          <div class="t-tag">SAT数学 · 理系エッセイ</div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const TutorSection = ({ label, children }) => (
+  <div style={{ marginBottom: 24 }}>
+    <div style={{ fontSize: 11, color: C.muted, letterSpacing: 1.2, textTransform: 'uppercase', fontWeight: 500, marginBottom: 12 }}>{label}</div>
+    {children}
+  </div>
+);
+
+const TutorModal = ({ tutor, onClose }) => {
+  const t = tutor;
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: 'rgba(14,14,15,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 30, zIndex: 10, animation: 'fadeIn 200ms' }} onClick={onClose}>
+      <style>{`@keyframes fadeIn { from { opacity: 0; } } @keyframes scaleIn { from { transform: scale(0.97); opacity: 0; } }`}</style>
+      <div onClick={e => e.stopPropagation()} style={{ background: C.paper, borderRadius: 14, width: '100%', maxWidth: 880, maxHeight: '100%', overflow: 'hidden', display: 'flex', flexDirection: 'column', animation: 'scaleIn 200ms ease-out', boxShadow: '0 20px 60px rgba(14,14,15,0.25)' }}>
+        <div style={{ padding: '28px 32px 24px', borderBottom: `1px solid ${C.line}`, display: 'flex', gap: 22, position: 'relative' }}>
+          <Avatar initial={t.initial} size={88} bg={t.bg} style={{ fontSize: 38 }}/>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 11, color: C.muted, letterSpacing: 1.2, textTransform: 'uppercase', fontWeight: 500 }}>VERIFIED TUTOR</div>
+            <div style={{ fontFamily: fontDisplay, fontSize: 30, fontWeight: 500, color: C.ink, marginTop: 4 }}>{t.name}</div>
+            <div style={{ fontSize: 13, color: C.inkSoft, marginTop: 4 }}>{t.uni} · {t.year}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                <I.star size={14} style={{ color: C.gold }}/>
+                <span style={{ fontFamily: fontDisplay, fontSize: 16, fontWeight: 500 }}>{t.rating.toFixed(1)}</span>
+                <span style={{ fontSize: 12, color: C.muted }}>({t.reviews})</span>
+              </div>
+              <div style={{ fontSize: 12, color: C.muted }}>·</div>
+              <div style={{ fontSize: 12, color: C.teal, fontWeight: 500 }}>担当生徒のうち3名がUCL合格</div>
+            </div>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <div style={{ fontFamily: fontDisplay, fontSize: 32, fontWeight: 500, color: C.ink, lineHeight: 1 }}>¥{t.price.toLocaleString()}</div>
+            <div style={{ fontSize: 11, color: C.muted, marginTop: 4, letterSpacing: 0.5 }}>per hour</div>
+          </div>
+          <button onClick={onClose} style={{ position: 'absolute', top: 18, right: 20, background: 'transparent', border: 'none', cursor: 'pointer', color: C.muted }}><I.close size={18}/></button>
+        </div>
+        <div style={{ flex: 1, overflow: 'auto', padding: '24px 32px', display: 'grid', gridTemplateColumns: '1fr 280px', gap: 32 }}>
+          <div>
+            <TutorSection label="自己紹介">
+              <p style={{ fontSize: 13.5, lineHeight: 1.75, color: C.inkSoft, margin: 0 }}>
+                LSE 経済学部に在学中です。Personal Statement の論理構成と、UK 系大学の Subject-specific な準備を中心に指導しています。
+                高校時代に同じく日本から UK 出願をした経験を活かし、ゼロから戦略を組み立てるサポートが得意です。
+              </p>
+            </TutorSection>
+            <TutorSection label="セッションタイプ">
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                {[
+                  { name: '1on1 セッション', sub: '60 min · 出願戦略全般', price: '¥6,500' },
+                  { name: 'Essay Review',    sub: '90 min · 詳細添削',     price: '¥9,500' },
+                  { name: 'Mock Interview',  sub: '45 min · 模擬面接',     price: '¥5,500' },
+                ].map(s => (
+                  <div key={s.name} style={{ border: `1px solid ${C.line}`, borderRadius: 8, padding: 14 }}>
+                    <div style={{ fontSize: 13, fontWeight: 500, color: C.ink }}>{s.name}</div>
+                    <div style={{ fontSize: 11, color: C.muted, marginTop: 3 }}>{s.sub}</div>
+                    <div style={{ fontFamily: fontDisplay, fontSize: 16, color: C.gold, fontWeight: 500, marginTop: 10 }}>{s.price}</div>
+                  </div>
+                ))}
+              </div>
+            </TutorSection>
+            <TutorSection label="生徒のレビュー">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {REVIEWS.map((r, i) => (
+                  <div key={i} style={{ paddingBottom: 14, borderBottom: i < REVIEWS.length - 1 ? `1px solid ${C.lineSoft}` : 'none' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                      <div style={{ fontSize: 12, fontWeight: 500 }}>{r.who}</div>
+                      <div style={{ display: 'flex', gap: 1, color: C.gold }}>
+                        {[...Array(5)].map((_, j) => <I.star key={j} size={11} fill={j < r.rating ? 'currentColor' : 'none'}/>)}
+                      </div>
+                    </div>
+                    <div style={{ fontSize: 12.5, color: C.inkSoft, lineHeight: 1.65 }}>{r.text}</div>
+                  </div>
+                ))}
+              </div>
+            </TutorSection>
+          </div>
+          <div>
+            <TutorSection label="今週の予約枠">
+              <CalendarWidget/>
+            </TutorSection>
+            <Btn variant="primary" style={{ width: '100%', justifyContent: 'center', marginTop: 14 }}>11/05 (火) 19:00 で予約</Btn>
+            <Btn variant="ghost"   style={{ width: '100%', justifyContent: 'center', marginTop: 8  }}>メッセージを送る</Btn>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  );
+};
 
-  <!-- ========== PRICING ========== -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <div class="section-label">料金プラン</div>
-      <h2 class="section-title">シンプルで<em>明確な</em>料金体系。</h2>
-      <p class="pricing-sub">隠れた費用なし。いつでもキャンセル可能。</p>
-
-      <div class="pricing-grid">
-        <div class="plan">
-          <div class="plan-header">
-            <p class="plan-name">スターター</p>
-            <div class="plan-price">¥3,000〜<span>/回</span></div>
-            <p class="plan-desc">単発セッション — まず試してみたい方に</p>
+const Tutors = () => {
+  const [openTutor, setOpenTutor] = React.useState(null);
+  return (
+    <>
+      <Topbar
+        eyebrow="VERIFIED · 全員が現役学生 / 卒業生"
+        title="チューター検索"
+        right={<>
+          <Btn variant="ghost" leftIcon={<I.calendar size={14}/>}>予約一覧</Btn>
+          <Btn variant="primary" leftIcon={<I.bookmark size={14}/>}>お気に入り (3)</Btn>
+        </>}
+      />
+      <div style={{ position: 'relative', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+        <div style={{ padding: 'var(--pad-section)', display: 'flex', flexDirection: 'column', gap: 18, height: '100%', overflow: 'auto' }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            <Chip active>専門 · Essay</Chip>
+            <Chip>大学 · LSE / Oxford / UCL</Chip>
+            <Chip>価格 ¥4K〜¥8K</Chip>
+            <Chip>今週空きあり</Chip>
+            <Chip icon={<I.plus size={11}/>}>絞り込み</Chip>
+            <span style={{ flex: 1 }}/>
+            <span style={{ fontSize: 12, color: C.muted }}><span style={{ color: C.ink, fontWeight: 500 }}>{TUTOR_LIST.length}</span> 名のチューター</span>
           </div>
-          <ul class="plan-features">
-            <li>✓ 1対1セッション（60分）</li>
-            <li>✓ 全科目・全チューター対象</li>
-            <li>✓ セッションメモ・録画</li>
-            <li>✓ チューター変更自由</li>
-          </ul>
-          <a href="booking.html" class="btn-ghost-dark">セッションを予約</a>
-        </div>
-
-        <div class="plan plan--featured">
-          <div class="plan-badge">人気No.1</div>
-          <div class="plan-header">
-            <p class="plan-name">月額プラン</p>
-            <div class="plan-price">¥29,800<span>/月</span></div>
-            <p class="plan-desc">月8回 + メンタリング込み</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--gap-row)' }}>
+            {TUTOR_LIST.map(t => (
+              <Card key={t.name} hoverable onClick={() => setOpenTutor(t)} style={{ display: 'grid', gridTemplateColumns: '64px 1.4fr 1.2fr 1fr auto', gap: 20, alignItems: 'center' }}>
+                <Avatar initial={t.initial} size={56} bg={t.bg}/>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{ fontFamily: fontDisplay, fontSize: 18, fontWeight: 500, color: C.ink }}>{t.name}</div>
+                    {t.highlight && <StatusPill kind="gold">人気</StatusPill>}
+                  </div>
+                  <div style={{ fontSize: 12, color: C.muted, marginTop: 3 }}>{t.uni} · {t.year}</div>
+                  <div style={{ display: 'flex', gap: 5, marginTop: 8 }}>
+                    {t.tags.map(tag => <Tag key={tag} color={C.gold}>#{tag}</Tag>)}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <I.star size={14} style={{ color: C.gold }}/>
+                  <span style={{ fontFamily: fontDisplay, fontSize: 17, fontWeight: 500, color: C.ink }}>{t.rating.toFixed(1)}</span>
+                  <span style={{ fontSize: 11.5, color: C.muted, marginLeft: 4 }}>({t.reviews} reviews)</span>
+                </div>
+                <div>
+                  <div style={{ fontSize: 10.5, color: C.muted, letterSpacing: 0.8, fontWeight: 500, marginBottom: 2 }}>NEXT AVAILABLE</div>
+                  <div style={{ fontSize: 13, color: C.teal, fontWeight: 500 }}>{t.slot}</div>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8 }}>
+                  <div style={{ fontFamily: fontDisplay, fontSize: 22, fontWeight: 500, color: C.ink, lineHeight: 1 }}>
+                    ¥{t.price.toLocaleString()}<span style={{ fontSize: 11, color: C.muted, marginLeft: 2 }}>/h</span>
+                  </div>
+                  <Btn variant="primary" size="sm">今すぐ予約</Btn>
+                </div>
+              </Card>
+            ))}
           </div>
-          <ul class="plan-features">
-            <li>✓ 月8回 × 60分セッション</li>
-            <li>✓ 優先チューターマッチング</li>
-            <li>✓ エッセイ・書類レビュー</li>
-            <li>✓ 進捗ダッシュボード</li>
-            <li>✓ コミュニティ参加</li>
-          </ul>
-          <a href="dashboard.html" class="btn-primary">今すぐ始める</a>
         </div>
+        {openTutor && <TutorModal tutor={openTutor} onClose={() => setOpenTutor(null)}/>}
+      </div>
+    </>
+  );
+};
 
-        <div class="plan">
-          <div class="plan-header">
-            <p class="plan-name">合格パッケージ</p>
-            <div class="plan-price">¥298,000<span> 一括</span></div>
-            <p class="plan-desc">海外大学合格まで完全サポート</p>
-          </div>
-          <ul class="plan-features">
-            <li>✓ 無制限セッション（6ヶ月）</li>
-            <li>✓ 専属アドミッションストラテジスト</li>
-            <li>✓ エッセイ完全サポート</li>
-            <li>✓ 面接コーチング</li>
-            <li>✓ 課外活動戦略</li>
-            <li>✓ 合格保証ポリシー</li>
-          </ul>
-          <a href="booking.html" class="btn-ghost-dark">申し込む</a>
-        </div>
+window.Tutors = Tutors;
+</script>
+
+<!-- ── Content ── -->
+<script type="text/babel">
+const CONTENT_CATS = [
+  { id: 'all',     label: 'すべて' },
+  { id: 'apply',   label: '出願対策' },
+  { id: 'ielts',   label: 'IELTS' },
+  { id: 'unis',    label: '大学紹介' },
+  { id: 'stories', label: '合格体験記' },
+  { id: 'career',  label: 'キャリア' },
+];
+
+const FEATURED = {
+  monogram: 'L', uniColor: '#0e0e0f', accent: '#e8c35a',
+  category: '出願対策',
+  title: 'LSE 経済学部 出願戦略の全体像',
+  blurb: '志望理由書 · 推薦状 · 面接準備 — 合格者が語る、12週間の出願準備ロードマップ。',
+  author: 'Kenji Tanaka', authorMeta: 'LSE Economics 3年',
+  duration: '42 min', date: '2日前', views: '1,284',
+  badge: 'Premium',
+};
+
+const VIDEOS = [
+  { mono: 'U', bg: '#4a3a3a', cat: '合格体験記', title: 'UCL Economics 合格までの18ヶ月',    author: 'Naoto K.', uni: 'UCL',       dur: '28:14', views: '892',   date: '5日前',   tag: 'free' },
+  { mono: 'O', bg: '#2a3a5a', cat: 'IELTS',     title: 'Writing Task 2 で 7.5 を取る論理構成', author: 'Ai S.',    uni: 'Oxford',    dur: '36:02', views: '2,140', date: '1週間前', tag: 'premium' },
+  { mono: 'I', bg: '#3a4a4a', cat: '大学紹介',   title: 'Imperial College 数理ファイナンス入門', author: 'Miyu H.', uni: 'Imperial', dur: '18:47', views: '634',   date: '1週間前', tag: 'free' },
+  { mono: 'C', bg: '#4a3a5a', cat: '出願対策',   title: 'Personal Statement 最初の100語',    author: 'Sho Y.',   uni: 'Cambridge', dur: '24:30', views: '1,892', date: '2週間前', tag: 'premium' },
+  { mono: 'N', bg: '#5a4a3a', cat: 'キャリア',   title: 'NYU Stern 卒業後のキャリアパス',     author: 'Aya I.',   uni: 'NYU',       dur: '31:08', views: '745',   date: '2週間前', tag: 'premium' },
+  { mono: 'M', bg: '#3a5a3a', cat: '大学紹介',   title: 'Melbourne Commerce 履修ガイド',     author: '愛子 T.',  uni: 'Melbourne', dur: '22:15', views: '418',   date: '3週間前', tag: 'free' },
+];
+
+const CONTINUE_WATCHING = [
+  { mono: 'L', bg: '#0e0e0f', title: 'LSE 経済学部 出願戦略の全体像',    progress: 64, remain: '14分 残り' },
+  { mono: 'O', bg: '#2a3a5a', title: 'IELTS Reading 速読テクニック',   progress: 32, remain: '24分 残り' },
+  { mono: 'C', bg: '#4a3a5a', title: '推薦状の依頼メール文例集',           progress: 88, remain: '3分 残り' },
+];
+
+const POPULAR_TAGS = [
+  { tag: 'Personal Statement', count: 142 },
+  { tag: 'IELTS Writing',      count: 98 },
+  { tag: 'Oxford Interview',   count: 76 },
+  { tag: 'LSE Economics',      count: 64 },
+  { tag: 'UCAS Reference',     count: 52 },
+  { tag: '推薦状',              count: 48 },
+];
+
+const Thumbnail = ({ mono, bg, size, small, accent = '#e8c35a', children }) => (
+  <div style={{ width: size || '100%', aspectRatio: small ? '1' : '16 / 9', background: bg, borderRadius: 8, position: 'relative', overflow: 'hidden', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <div style={{ fontFamily: fontDisplay, fontSize: small ? size * 0.5 : 88, fontWeight: 500, color: accent, opacity: 0.95, lineHeight: 1, letterSpacing: -2 }}>{mono}</div>
+    <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04), transparent 60%)' }}/>
+    {!small && (
+      <div style={{ position: 'absolute', right: 12, bottom: 12, width: 32, height: 32, borderRadius: '50%', background: 'rgba(247,246,242,0.95)', color: C.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(4px)' }}>
+        <I.play size={11}/>
+      </div>
+    )}
+    {children}
+  </div>
+);
+
+const VideoCard = ({ v }) => (
+  <div style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <Thumbnail mono={v.mono} bg={v.bg}>
+      <div style={{ position: 'absolute', left: 10, bottom: 10, padding: '3px 7px', background: 'rgba(14,14,15,0.7)', color: '#fff', fontSize: 10.5, fontFamily: fontDisplay, fontWeight: 500, letterSpacing: 0.5, borderRadius: 4 }}>{v.dur}</div>
+      {v.tag === 'premium' && <div style={{ position: 'absolute', left: 10, top: 10, padding: '3px 8px', background: 'rgba(232,195,90,0.95)', color: C.navy, fontSize: 10, fontWeight: 600, letterSpacing: 0.8, borderRadius: 4 }}>PREMIUM</div>}
+    </Thumbnail>
+    <div>
+      <div style={{ fontSize: 11, color: C.gold, letterSpacing: 1, fontWeight: 500, textTransform: 'uppercase', marginBottom: 5 }}>{v.cat} · {v.uni}</div>
+      <div style={{ fontSize: 14, fontWeight: 500, color: C.ink, lineHeight: 1.4 }}>{v.title}</div>
+      <div style={{ fontSize: 11.5, color: C.muted, marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span>{v.author}</span><span>·</span><span>{v.views} views</span><span>·</span><span>{v.date}</span>
       </div>
     </div>
-  </section>
+  </div>
+);
 
-  <!-- ========== CTA BANNER ========== -->
-  <section class="cta-banner">
-    <div class="cta-orb cta-orb--1"></div>
-    <div class="cta-orb cta-orb--2"></div>
-    <div class="container">
-      <h2>夢の大学は、<br /><em>チューター一人</em>で変わる。</h2>
-      <p>すでに5,000人以上の学生が世界トップ大学生から学んでいます。</p>
-      <div class="cta-actions">
-        <a href="search.html" class="btn-primary btn-primary--large">チューターを探す →</a>
-        <a href="#tutors" class="btn-ghost-white">チューター一覧を見る</a>
+const FeaturedCard = ({ f }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', background: f.uniColor, borderRadius: 14, overflow: 'hidden', minHeight: 260, color: '#f0ede4' }}>
+    <div style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', position: 'relative' }}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
+          <span style={{ padding: '3px 9px', background: f.accent, color: f.uniColor, fontSize: 10, fontWeight: 600, letterSpacing: 1, borderRadius: 4 }}>{f.badge}</span>
+          <span style={{ fontSize: 11, color: 'rgba(240,237,228,0.6)', letterSpacing: 2, textTransform: 'uppercase' }}>FEATURED · {f.category}</span>
+        </div>
+        <div style={{ fontFamily: fontDisplay, fontSize: 36, fontWeight: 500, lineHeight: 1.2, letterSpacing: 0.2, color: '#fff' }}>{f.title}</div>
+        <div style={{ fontSize: 14, lineHeight: 1.7, marginTop: 16, color: 'rgba(240,237,228,0.78)', maxWidth: 460 }}>{f.blurb}</div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 28 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+          <Avatar initial="健" size={36} bg="#2a3a5a" fg="#fff"/>
+          <div>
+            <div style={{ fontSize: 13, color: '#fff', fontWeight: 500 }}>{f.author}</div>
+            <div style={{ fontSize: 11, color: 'rgba(240,237,228,0.55)' }}>{f.authorMeta}</div>
+          </div>
+          <div style={{ width: 1, height: 24, background: 'rgba(240,237,228,0.15)', margin: '0 8px' }}/>
+          <div style={{ fontSize: 11.5, color: 'rgba(240,237,228,0.55)' }}>{f.duration} · {f.views} views · {f.date}</div>
+        </div>
+        <Btn variant="gold" leftIcon={<I.play size={12}/>}>視聴する</Btn>
       </div>
     </div>
-  </section>
-
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#" class="logo">ELITE<span>TUTOR</span></a>
-          <p>世界トップ大学生が、<br />あなたの専属チューターに。</p>
-          <div class="footer-social">
-            <a href="#">𝕏</a>
-            <a href="#">in</a>
-            <a href="#">📷</a>
-          </div>
-        </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <p class="footer-col-title">サービス</p>
-            <a href="search.html">チューターを探す</a>
-            <a href="#pricing">料金プラン</a>
-            <a href="#how">使い方</a>
-            <a href="#">コミュニティ</a>
-          </div>
-          <div class="footer-col">
-            <p class="footer-col-title">チューター向け</p>
-            <a href="#">チューター登録</a>
-            <a href="#">ガイドライン</a>
-            <a href="#">報酬について</a>
-          </div>
-          <div class="footer-col">
-            <p class="footer-col-title">会社情報</p>
-            <a href="#">私たちについて</a>
-            <a href="#">ブログ</a>
-            <a href="#">採用情報</a>
-            <a href="#">お問い合わせ</a>
-          </div>
-        </div>
+    <div style={{ position: 'relative', background: '#1a1a1f' }}>
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ fontFamily: fontDisplay, fontSize: 220, fontWeight: 500, color: f.accent, opacity: 0.85, lineHeight: 1, letterSpacing: -8 }}>{f.monogram}</div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2025 Elite Tutor Inc. All rights reserved.</p>
-        <div class="footer-legal">
-          <a href="#">プライバシーポリシー</a>
-          <a href="#">利用規約</a>
-        </div>
-      </div>
+      <div style={{ position: 'absolute', top: 24, right: 24, padding: '6px 12px', background: 'rgba(247,246,242,0.08)', backdropFilter: 'blur(4px)', borderRadius: 6, fontSize: 11, color: '#f0ede4', letterSpacing: 1, textTransform: 'uppercase', fontWeight: 500 }}>SERIES · 8 EPISODES</div>
+      <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 1, background: 'linear-gradient(180deg, transparent, rgba(232,195,90,0.25), transparent)' }}/>
     </div>
-  </footer>
+  </div>
+);
 
+const Content = () => {
+  const [cat, setCat] = React.useState('all');
+  const visible = cat === 'all' ? VIDEOS : VIDEOS.filter(v => v.cat === CONTENT_CATS.find(c => c.id === cat)?.label);
+
+  return (
+    <>
+      <Topbar
+        eyebrow="LIBRARY · 240+ videos · 18 series"
+        title="コンテンツライブラリ"
+        right={<>
+          <Btn variant="ghost" leftIcon={<I.search size={14}/>}>検索</Btn>
+          <Btn variant="ghost" leftIcon={<I.bookmark size={14}/>}>マイリスト</Btn>
+        </>}
+      />
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+        <div style={{ padding: 'var(--pad-section)', display: 'flex', flexDirection: 'column', gap: 24 }}>
+          {/* Tabs */}
+          <div style={{ display: 'flex', gap: 28, borderBottom: `1px solid ${C.line}`, paddingBottom: 0, marginTop: -8 }}>
+            {CONTENT_CATS.map(c => {
+              const active = c.id === cat;
+              return (
+                <button key={c.id} onClick={() => setCat(c.id)} style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '4px 0 14px', position: 'relative', fontFamily: fontBody, fontSize: 13, fontWeight: active ? 600 : 400, color: active ? C.ink : C.muted, letterSpacing: 0.2 }}>
+                  {c.label}
+                  {active && <span style={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, background: C.gold }}/>}
+                </button>
+              );
+            })}
+            <span style={{ flex: 1 }}/>
+            <button style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: C.muted, fontSize: 12, marginBottom: 14 }}>
+              並び替え: <span style={{ color: C.ink, fontWeight: 500 }}>新着</span>
+            </button>
+          </div>
+
+          {/* Two-col */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: 28 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 28, minWidth: 0 }}>
+              <FeaturedCard f={FEATURED}/>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+                <div style={{ fontFamily: fontDisplay, fontSize: 24, fontWeight: 500, color: C.ink, letterSpacing: 0.3 }}>
+                  最新の{cat === 'all' ? 'コンテンツ' : CONTENT_CATS.find(c => c.id === cat)?.label}
+                </div>
+                <Btn variant="action" size="sm" rightIcon={<I.arrowRight size={14}/>}>すべて見る</Btn>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
+                {visible.map(v => <VideoCard key={v.title} v={v}/>)}
+              </div>
+              {visible.length === 0 && (
+                <div style={{ padding: 60, textAlign: 'center', background: C.paper, border: `1px dashed ${C.line}`, borderRadius: 12 }}>
+                  <div style={{ fontFamily: fontDisplay, fontSize: 22, color: C.ink }}>該当する動画がありません</div>
+                  <div style={{ fontSize: 13, color: C.muted, marginTop: 8 }}>別のカテゴリーをお試しください</div>
+                </div>
+              )}
+            </div>
+
+            <aside style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div>
+                <SectionLabel>続きを見る</SectionLabel>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {CONTINUE_WATCHING.map(c => (
+                    <div key={c.title} style={{ display: 'flex', gap: 12, cursor: 'pointer' }}>
+                      <Thumbnail mono={c.mono} bg={c.bg} size={68} small/>
+                      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 2 }}>
+                        <div style={{ fontSize: 12.5, fontWeight: 500, color: C.ink, lineHeight: 1.4 }}>{c.title}</div>
+                        <div>
+                          <ProgressBar value={c.progress} color={C.gold} h={3}/>
+                          <div style={{ fontSize: 11, color: C.muted, marginTop: 5 }}>{c.remain}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <SectionLabel>人気のタグ</SectionLabel>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {POPULAR_TAGS.map((t, i) => (
+                    <div key={t.tag} style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '8px 0', borderBottom: i < POPULAR_TAGS.length - 1 ? `1px solid ${C.lineSoft}` : 'none', cursor: 'pointer' }}>
+                      <span style={{ fontFamily: fontDisplay, fontSize: 13, color: C.muted, width: 18, fontWeight: 500 }}>0{i + 1}</span>
+                      <span style={{ flex: 1, fontSize: 13, color: C.ink, fontWeight: 500 }}>{t.tag}</span>
+                      <span style={{ fontSize: 11, color: C.muted, fontFamily: fontDisplay }}>{t.count}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ padding: 20, background: C.navy, color: '#f0ede4', borderRadius: 12 }}>
+                <div style={{ fontSize: 10.5, color: C.goldSoft, letterSpacing: 2, textTransform: 'uppercase', fontWeight: 500 }}>EDITORIAL</div>
+                <div style={{ fontFamily: fontDisplay, fontSize: 19, fontWeight: 500, lineHeight: 1.35, marginTop: 10 }}>11月のおすすめ</div>
+                <div style={{ fontSize: 12, color: 'rgba(240,237,228,0.6)', marginTop: 8, lineHeight: 1.6 }}>
+                  早期出願シーズン真っ最中。志望理由書を仕上げるための8本を編集部が厳選しました。
+                </div>
+                <Btn variant="gold" size="sm" style={{ marginTop: 14 }} rightIcon={<I.arrowRight size={12}/>}>プレイリストを見る</Btn>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+window.Content = Content;
+</script>
+
+<!-- ── App (navigation shell) ── -->
+<script type="text/babel">
+const SCREEN_MAP = {
+  dashboard:    Dashboard,
+  universities: Universities,
+  applications: Applications,
+  tutors:       Tutors,
+  content:      Content,
+};
+
+function App() {
+  const [page, setPage] = React.useState('dashboard');
+  const [density, setDensity] = React.useState('regular');
+
+  const PageComponent = SCREEN_MAP[page] || Dashboard;
+
+  return (
+    <div style={{ width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      {/* Density switcher */}
+      <div style={{
+        position: 'fixed', bottom: 16, right: 16, zIndex: 100,
+        background: 'rgba(14,14,15,0.85)', backdropFilter: 'blur(12px)',
+        borderRadius: 10, padding: '8px 12px',
+        display: 'flex', alignItems: 'center', gap: 8,
+        color: '#fff', fontSize: 11.5, fontFamily: fontBody,
+        boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+      }}>
+        <span style={{ color: 'rgba(255,255,255,0.5)', letterSpacing: 1, textTransform: 'uppercase', fontSize: 10 }}>密度</span>
+        {['compact', 'regular', 'comfy'].map(d => (
+          <button key={d} onClick={() => setDensity(d)} style={{
+            background: density === d ? C.gold : 'transparent',
+            color: density === d ? C.navy : 'rgba(255,255,255,0.6)',
+            border: 'none', borderRadius: 6, padding: '4px 8px',
+            cursor: 'pointer', fontSize: 11, fontFamily: fontBody, fontWeight: 500,
+            transition: 'all 140ms',
+          }}>{d}</button>
+        ))}
+      </div>
+
+      <Screen active={page} density={density} onNav={setPage}>
+        <PageComponent/>
+      </Screen>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
 </body>
 </html>
